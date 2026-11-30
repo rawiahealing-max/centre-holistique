@@ -300,13 +300,27 @@
     const f = $('#dlg-form');
     f.innerHTML = `<h2>تأكيد الدفع — طلب #${o.id}</h2>
       ${grantable.length ? `<p class="muted">الحاجات هاذي باش تتحلّ في «فضائي» متاع الحريف:</p><ul class="order-items">${grantable.map(i => `<li>✓ ${esc(i.title)}${i.type === 'abonnements' ? ` (${i.format === 'y' ? 'سنة' : 'شهر'})` : ''}</li>`).join('')}</ul>
-        <label>حساب الحريف<select name="uid"><option value="">— اختار —</option>${clients.map(c => `<option value="${c.id}" ${c.id === uid ? 'selected' : ''}>${esc(c.full_name || '—')} · ${esc(c.email)}</option>`).join('')}</select></label>
-        <p class="hint">إذا الحريف ما عندوش حساب، قلّو يعمل حساب من «حسابي» في الموقع، ومن بعد ارجع هنا.</p>` : '<p class="muted">الطلب هذا (جلسة / قراءة) ما فيهش محتوى أونلاين. باش يتسجّل «مخلّص» برك.</p>'}
+        <label>حساب الحريف<select name="uid"><option value="__new" ${uid ? '' : 'selected'}>🆕 حريف جديد · ما عندوش حساب (نعملولو حساب)</option>${clients.map(c => `<option value="${c.id}" ${c.id === uid ? 'selected' : ''}>${esc(c.full_name || '—')} · ${esc(c.email)}</option>`).join('')}</select></label>
+        <div id="cp-new" ${uid ? 'hidden' : ''}>
+          <label>إيميل الحريف<input name="nemail" type="email" dir="ltr" value="${esc(o.email || '')}" placeholder="exemple@gmail.com"></label>
+          <label>الاسم<input name="nname" value="${esc(o.name || '')}"></label>
+          <p class="hint">نعملولو حساب بالإيميل هذا ونحلّولو الدورة. من بعد يطلعلك زرّ باش تبعثلو بالواتساب رابط يختار بيه كلمة السرّ ويدخل لـ«فضائي».</p>
+        </div>` : '<p class="muted">الطلب هذا (جلسة / قراءة) ما فيهش محتوى أونلاين. باش يتسجّل «مخلّص» برك.</p>'}
       <div class="row" style="justify-content:flex-end"><button class="btn line" value="cancel" formnovalidate>رجوع</button><button class="btn ok" value="ok">✓ تأكيد</button></div>`;
     const d = $('#dlg'); d.returnValue = ''; d.showModal();
+    if (f.uid) f.uid.onchange = () => { $('#cp-new').hidden = f.uid.value !== '__new'; };
     d.onclose = async () => {
       if (d.returnValue !== 'ok') return;
-      const user_id = f.uid ? f.uid.value : '';
+      let user_id = f.uid ? f.uid.value : '', access = null;
+      if (grantable.length && user_id === '__new') {
+        const email = (f.nemail.value || '').trim();
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { toast('اكتب إيميل الحريف صحيح'); return confirmPay(o, V); }
+        toast('⏳ نعملو الحساب…');
+        const { data: r, error: er } = await sb.functions.invoke('client-access', { body: { email, name: f.nname.value.trim(), phone: o.phone || '' } });
+        if (er || !r || !r.user_id) { toast('خطأ في إنشاء الحساب: ' + ((r && r.error) || (er && er.message) || '')); return; }
+        user_id = r.user_id; access = { ...r, email };
+        if (!o.email) await sb.from('orders').update({ email }).eq('id', o.id);
+      }
       if (grantable.length && !user_id) return toast('اختار حساب الحريف باش يتعطى الوصول.');
       for (const i of grantable) {
         let expires = null;
@@ -316,7 +330,29 @@
       }
       await sb.from('orders').update({ status: 'paid', user_id: user_id || o.user_id }).eq('id', o.id);
       toast('✓ تم! الحريف عندو الوصول توا.'); refreshCounts(); vOrders(V);
+      if (grantable.length) accessDialog(o, grantable, access);
     };
+  }
+
+  // after payment: WhatsApp message with the access (and, for a new account, the link to choose a password)
+  function accessDialog(o, items, access) {
+    const ph = (o.phone || '').replace(/\D/g, '');
+    const titles = items.map(i => '• ' + i.title).join('\n');
+    const acc = 'https://www.centreholistique.net/account.html';
+    const txt = access && access.link
+      ? `السلام عليكم ${o.name || ''} 🌿\nالدفع متاعك تأكّد، يعطيك الصحة 🙏 الوصول تحلّ:\n${titles}\n\nعملتلك حساب بالإيميل: ${access.email}\n1️⃣ اضغط على الرابط هذا واختار كلمة السرّ متاعك:\n${access.link}\n2️⃣ ومن بعد تلقى كل شي في «فضائي»: ${acc}\n\n(إذا الرابط فات وقتو، ادخل لـ ${acc} واضغط «نسيت كلمة السر» بنفس الإيميل.)\nبكل حب ونور، راوية 🤍`
+      : `السلام عليكم ${o.name || ''} 🌿\nالدفع متاعك تأكّد، يعطيك الصحة 🙏 الوصول تحلّ في «فضائي»:\n${titles}\n\nادخل بالإيميل وكلمة السرّ متاعك هنا: ${acc}\nبكل حب ونور، راوية 🤍`;
+    const f = $('#dlg-form');
+    f.innerHTML = `<h2>✅ الوصول تحلّ</h2>
+      ${access && access.created ? `<p>عملنا حساب جديد للحريف بالإيميل <b dir="ltr">${esc(access.email)}</b>.</p>` : ''}
+      <p class="muted">ابعثلو الرسالة هذي على الواتساب${access && access.link ? ' (فيها رابط يختار بيه كلمة السرّ — صالح لمدّة محدودة، ابعثهولو توّا)' : ''}:</p>
+      <textarea readonly rows="9" style="width:100%">${esc(txt)}</textarea>
+      <div class="row" style="justify-content:flex-end">
+        ${ph ? `<a class="btn ok" target="_blank" rel="noopener" href="https://wa.me/${ph}?text=${encodeURIComponent(txt)}">📲 ابعث على الواتساب</a>` : ''}
+        <button class="btn line" type="button" id="acc-copy">📋 انسخ</button>
+        <button class="btn line" value="cancel" formnovalidate>سكّر</button></div>`;
+    const d = $('#dlg'); d.returnValue = ''; d.onclose = null; d.showModal();
+    $('#acc-copy').onclick = async () => { try { await navigator.clipboard.writeText(txt); toast('✓ تنسخ'); } catch { f.querySelector('textarea').select(); } };
   }
 
   // ================= CLIENTS =================
