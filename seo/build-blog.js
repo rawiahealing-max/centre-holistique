@@ -70,7 +70,7 @@ function page(p, all) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <base href="../">
-  <title>${esc(title)} | Rawia Ghorbel – Centre Holistique</title>
+  <title>${esc((title + ' | Centre Holistique').length <= 60 ? title + ' | Centre Holistique' : title)}</title>
   <meta name="description" content="${esc(desc)}">
   <meta name="robots" content="max-image-preview:large">
   <meta name="theme-color" content="#3b2550">

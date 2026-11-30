@@ -55,7 +55,7 @@ function courseBody(c, forPdf) {
 }
 
 function page(c) {
-  const url = `${BASE}formations/${c.id}.html`, title = L(c.titre), desc = L(c.description).slice(0, 155);
+  const url = `${BASE}formations/${c.id}.html`, title = L(c.titre), desc = (d => d.length <= 158 ? d : d.slice(0, 157).replace(/\s+\S*$/, '') + '…')(L(c.description));
   const lv = levels(c);
   const ld = { '@context': 'https://schema.org', '@type': 'Course', name: title, description: L(c.description), inLanguage: 'ar', url,
     image: heroImg(c) ? BASE + heroImg(c) : BASE + 'assets/og-image.jpg',
@@ -67,7 +67,7 @@ function page(c) {
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <base href="../">
-  <title>${esc(title)} | Centre Holistique – Rawia Ghorbel</title>
+  <title>${esc((title + ' | Centre Holistique').length <= 60 ? title + ' | Centre Holistique' : title)}</title>
   <meta name="description" content="${esc(desc)}">
   <meta name="robots" content="max-image-preview:large">
   <meta name="theme-color" content="#3b2550">

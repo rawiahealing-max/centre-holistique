@@ -140,7 +140,11 @@ const PAGES = [
 const TITLES = Object.fromEntries(PAGES.map(p => [p.file, p.h1]));
 TITLES['rawia-ghorbel.html'] = 'Rawia Ghorbel – qui suis-je ?';
 
+// keep titles <= 60 and descriptions <= 158 characters (SEO audit, Nov 2026)
+const fitTitle = t => { if (t.length <= 60) return t; const p = t.split(/\s+[|–-]\s+/); let o = p[0]; for (const x of p.slice(1)) if ((o + ' | ' + x).length <= 60) o += ' | ' + x; return o.length <= 60 ? o : o.slice(0, 59).replace(/\s+\S*$/, '') + '…'; };
+const clipDesc = d => d.length <= 158 ? d : d.slice(0, 157).replace(/\s+\S*$/, '').replace(/[ ,;:–-]+$/, '') + '…';
 function layout({ file, title, desc, body, ld }) {
+  title = fitTitle(title); desc = clipDesc(desc);
   return `<!doctype html>
 <html lang="fr" dir="ltr">
 <head>
