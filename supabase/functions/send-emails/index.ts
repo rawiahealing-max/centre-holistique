@@ -7,6 +7,7 @@ const KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 const SMTP_USER = Deno.env.get('SMTP_USER') || 'contact@centreholistique.net';
 const SMTP_PASS = Deno.env.get('SMTP_PASS') || '';
 const SMTP_HOST = Deno.env.get('SMTP_HOST') || 'mail.privateemail.com';
+const MAIL_FROM = Deno.env.get('MAIL_FROM') || 'contact@centreholistique.net';
 const SITE = 'https://www.centreholistique.net';
 const LIVE_URL = 'https://www.youtube.com/live/3zyCQ21mhRQ';
 const H = { apikey: KEY, Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json' };
@@ -79,7 +80,7 @@ Deno.serve(async (req) => {
       }
       const e = build(m.kind, m.lang || 'ar', m.data || {});
       if (!e) { await rest(`email_queue?id=eq.${m.id}`, { method: 'PATCH', body: JSON.stringify({ cancelled: true, error: 'unknown kind' }) }); continue; }
-      await tx.sendMail({ from: `"Centre Holistique" <${SMTP_USER}>`, replyTo: SMTP_USER, to: m.to_email, subject: e.subject, html: e.html });
+      await tx.sendMail({ from: `"Centre Holistique" <${MAIL_FROM}>`, replyTo: MAIL_FROM, to: m.to_email, subject: e.subject, html: e.html });
       await rest(`email_queue?id=eq.${m.id}`, { method: 'PATCH', body: JSON.stringify({ sent_at: new Date().toISOString(), attempts: m.attempts + 1, error: null }) });
       sent++;
     } catch (err) {
