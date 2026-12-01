@@ -532,41 +532,87 @@
     const ico = { video: '🎬', audio: '🎧', pdf: '📄', image: '🖼️', text: '📝', link: '🔗' };
     // courses with sections (e.g. the 5 evenings of the masterclass): show lessons grouped by section
     const secs = courseSections(lessonCourse), secOf = l => (l.body && l.body.section) || '';
-    const row = (l, i) => `<div class="item"><div class="grow"><b>${i + 1}. ${ico[l.kind] || ''} ${esc(L(l.title))}</b><br><small dir="ltr">${esc(l.url || l.storage_path || '')}</small></div>
-      <div class="row"><button class="btn line sm" data-up-l="${l.id}" ${i ? '' : 'disabled'}>↑</button><button class="btn line sm" data-edit-l="${l.id}">تعديل</button><button class="btn danger sm" data-del-l="${l.id}">🗑</button></div></div>`;
-    const idx = new Map((ls || []).map((l, i) => [l.id, i]));
-    $('#llist').innerHTML = !(ls || []).length ? '<p class="muted">لا توجد دروس بعد. اضغطي «زيد درس».</p>'
-      : !secs.length ? ls.map(row).join('')
-      : [{ id: '', ar: 'بدون قسم' }].concat(secs).map(s => { const g = ls.filter(l => secOf(l) === s.id); return g.length || s.id ? `<h4 class="lsec">${esc(s.ar)} <small>(${g.length})</small></h4>${g.map(l => row(l, idx.get(l.id))).join('') || '<p class="muted sm">—</p>'}` : ''; }).join('');
-    V.querySelectorAll('[data-edit-l]').forEach(b => b.onclick = () => lessonDialog(ls.find(l => String(l.id) === b.dataset.editL), V));
+    // a lesson can be moved up/down inside its own section; "+ بعدو" adds a new lesson right after it
+    const row = (l, n, g, k) => `<div class="item"><div class="grow"><b>${n}. ${ico[l.kind] || ''} ${esc(L(l.title))}</b><br><small dir="ltr">${esc(l.url || l.storage_path || '')}</small></div>
+      <div class="row"><button class="btn line sm" title="لفوق" data-mv-l="${l.id}" data-dir="-1" ${k ? '' : 'disabled'}>↑</button><button class="btn line sm" title="لتحت" data-mv-l="${l.id}" data-dir="1" ${k < g.length - 1 ? '' : 'disabled'}>↓</button>
+      <button class="btn line sm" data-after-l="${l.id}">＋ بعدو</button><button class="btn line sm" data-edit-l="${l.id}">تعديل</button><button class="btn danger sm" data-del-l="${l.id}">🗑</button></div></div>`;
+    const groups = !secs.length ? [{ id: null, ar: '', g: ls || [] }]
+      : [{ id: '', ar: 'بدون قسم' }].concat(secs).map(x => ({ ...x, g: (ls || []).filter(l => secOf(l) === x.id) })).filter(x => x.g.length || x.id);
+    $('#llist').innerHTML = !(ls || []).length && !secs.length ? '<p class="muted">لا توجد دروس بعد. اضغطي «زيد درس».</p>'
+      : groups.map(x => `${x.id !== null ? `<div class="row between lsec-h"><h4 class="lsec">${esc(x.ar)} <small>(${x.g.length})</small></h4><button class="btn line sm" data-add-sec="${esc(x.id)}">＋ زيد في «${esc(x.ar)}»</button></div>` : ''}
+        ${x.g.map((l, k) => row(l, k + 1, x.g, k)).join('') || '<p class="muted sm">ما فمّا حتى درس هنا بعد. اضغطي «＋ زيد» 👆 (فيديو، صوت، كتيّب PDF، نص…)</p>'}`).join('');
+    const all = ls || [];
+    const save = async order => { await Promise.all(order.map((l, j) => sb.from('lessons').update({ position: j }).eq('id', l.id))); vLessons(V); };
+    V.querySelectorAll('[data-edit-l]').forEach(b => b.onclick = () => lessonDialog(all.find(l => String(l.id) === b.dataset.editL), V));
     V.querySelectorAll('[data-del-l]').forEach(b => b.onclick = async () => { if (!confirm('تفسخ الدرس؟')) return; await sb.from('lessons').delete().eq('id', b.dataset.delL); vLessons(V); });
-    V.querySelectorAll('[data-up-l]').forEach(b => b.onclick = async () => {
-      const i = ls.findIndex(l => String(l.id) === b.dataset.upL); if (i < 1) return;
-      [ls[i - 1], ls[i]] = [ls[i], ls[i - 1]];
-      await Promise.all(ls.map((l, j) => sb.from('lessons').update({ position: j }).eq('id', l.id))); vLessons(V);
+    V.querySelectorAll('[data-mv-l]').forEach(b => b.onclick = async () => {
+      const l = all.find(x => String(x.id) === b.dataset.mvL), g = secs.length ? all.filter(x => secOf(x) === secOf(l)) : all;
+      const k = g.indexOf(l), t = g[k + (+b.dataset.dir)]; if (!t) return;
+      const order = all.slice(), a = order.indexOf(l), c = order.indexOf(t); [order[a], order[c]] = [order[c], order[a]];
+      await save(order);
     });
+    // insert: after a lesson, or at the end of a section
+    V.querySelectorAll('[data-after-l]').forEach(b => b.onclick = () => { const l = all.find(x => String(x.id) === b.dataset.afterL); lessonDialog(null, V, { section: secOf(l), after: l.id, list: all }); });
+    V.querySelectorAll('[data-add-sec]').forEach(b => b.onclick = () => { const g = all.filter(x => secOf(x) === b.dataset.addSec); lessonDialog(null, V, { section: b.dataset.addSec, after: g.length ? g[g.length - 1].id : null, list: all }); });
   }
   function courseSections(cid) { const c = ((content && content.formations) || []).find(f => f.id === cid); return (c && Array.isArray(c.sections)) ? c.sections : []; }
-  function lessonDialog(l, V) {
-    l = l || { title: {}, kind: 'video', body: {} };
+  function lessonDialog(l, V, at) {
+    at = at || {};
+    l = l || { title: {}, kind: at.kind || 'video', body: at.section ? { section: at.section } : {} };
     const f = $('#dlg-form'), secs = courseSections(lessonCourse), cur = (l.body && l.body.section) || '';
     f.innerHTML = `<h2>${l.id ? 'تعديل' : 'زيد'} درس</h2><div class="g2">
       ${secs.length ? `<label class="full">الأمسية / القسم<select name="section"><option value="">— بدون قسم —</option>${secs.map(s => `<option value="${esc(s.id)}" ${s.id === cur ? 'selected' : ''}>${esc(s.ar)}</option>`).join('')}</select></label>` : ''}
       ${field(['title', 'عنوان الدرس', 'i'], l.title)}
       <label>النوع<select name="kind">${[['video', '🎬 فيديو'], ['audio', '🎧 صوت'], ['pdf', '📄 PDF'], ['image', '🖼️ صورة'], ['text', '📝 نص'], ['link', '🔗 رابط']].map(([k, n]) => `<option value="${k}" ${l.kind === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
       <label class="full">رابط (YouTube، Vimeo، Zoom، Drive…)<input name="url" dir="ltr" value="${esc(l.url || '')}" placeholder="https://youtu.be/…"></label>
-      ${uplField('storage_path', 'ولا ارفع ملف (صوت، PDF، صورة، فيديو صغير — حتى 50 ميغا)', l.storage_path, 'audio/*,video/*,application/pdf,image/*', 'private', 'courses/' + lessonCourse, 'path', 'الملفات هاذي محمية: ما يشوفهمش كان اللي شرا الدورة.')}
+      ${uplField('storage_path', 'ولا ارفع ملف (صوت، كتيّب PDF، صورة، فيديو صغير — حتى 50 ميغا)', l.storage_path, 'audio/*,video/*,application/pdf,image/*', 'private', 'courses/' + lessonCourse, 'path', 'الملفات هاذي محمية: ما يشوفهمش كان اللي شرا الدورة.')}
+      ${window.MediaRecorder && navigator.mediaDevices ? `<div class="full rec"><button type="button" class="btn line" id="rec-btn">🎙️ سجّلي صوت (فويس) من هنا</button> <span id="rec-st" class="hint"></span><audio id="rec-play" controls hidden style="width:100%;margin-top:6px"></audio></div>` : ''}
       ${field(['body', 'نص / شرح (اختياري)', 'it'], l.body)}</div>
       <div class="row" style="justify-content:flex-end"><button class="btn line" value="cancel" formnovalidate>إلغاء</button><button class="btn gold" value="ok">حفظ</button></div>`;
     const d = $('#dlg'); d.returnValue = ''; d.showModal();
+    // voice recorder: record from the microphone, upload to the protected storage, fill the file field
+    const rb = $('#rec-btn');
+    if (rb) {
+      let rec = null, chunks = [], t0 = 0, tick = 0;
+      const st = $('#rec-st');
+      rb.onclick = async () => {
+        if (rec && rec.state === 'recording') { rec.stop(); return; }
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const type = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'].find(t => MediaRecorder.isTypeSupported(t)) || '';
+          rec = new MediaRecorder(stream, type ? { mimeType: type } : {}); chunks = [];
+          rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+          rec.onstop = async () => {
+            clearInterval(tick); stream.getTracks().forEach(x => x.stop());
+            rb.textContent = '🎙️ عاودي التسجيل'; st.textContent = '⏳ نرفعو الصوت…';
+            const mime = rec.mimeType || 'audio/webm', ext = /mp4/.test(mime) ? 'm4a' : /ogg/.test(mime) ? 'ogg' : 'webm';
+            const blob = new Blob(chunks, { type: mime });
+            const p = $('#rec-play'); p.src = URL.createObjectURL(blob); p.hidden = false;
+            const r = await uploadFile(new File([blob], `voice-${Date.now()}.${ext}`, { type: mime }), 'private', 'courses/' + lessonCourse);
+            if (r) { f.storage_path.value = r.path; f.kind.value = 'audio'; st.textContent = '✓ الصوت تسجّل وترفع. اضغطي «حفظ».'; }
+            else st.textContent = '⚠️ الرفع ما نجحش، عاودي.';
+          };
+          rec.start(); t0 = Date.now(); rb.textContent = '⏹️ وقّفي التسجيل';
+          tick = setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); st.textContent = `🔴 يسجّل… ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }, 500);
+        } catch (e) { st.textContent = '⚠️ ما نجّمناش نحلّو الميكرو. اسمحي للمتصفح باستعمال الميكروفون.'; }
+      };
+    }
     d.onclose = async () => {
+      if (rb && rb.textContent.startsWith('⏹️')) toast('⚠️ التسجيل ما توقفش، ما تحفظش.');
       if (d.returnValue !== 'ok') return;
       const tr = await autoFill({ title: readField(f, ['title', '', 'i']), body: readField(f, ['body', '', 'it']) }, [['title', '', 'i'], ['body', '', 'it']]);
       const body = Object.assign({}, tr.body || {});
       if (f.section) { if (f.section.value) body.section = f.section.value; else delete body.section; }
       const row = { course_id: lessonCourse, title: tr.title, kind: f.kind.value, url: f.url.value.trim() || null, storage_path: f.storage_path.value.trim() || null, body };
-      const r = l.id ? await sb.from('lessons').update(row).eq('id', l.id) : await sb.from('lessons').insert({ ...row, position: 999 });
+      if (!row.url && !row.storage_path && row.kind !== 'text' && !(row.body && (row.body.ar || row.body.fr || row.body.en))) return toast('⚠️ زيدي رابط، ولا ارفعي ملف، ولا اكتبي نص.');
+      const r = l.id ? await sb.from('lessons').update(row).eq('id', l.id) : await sb.from('lessons').insert({ ...row, position: 9999 }).select().single();
       if (r.error) return toast('خطأ: ' + r.error.message);
+      // new lesson: put it right where it was asked (after a lesson / at the end of its section)
+      if (!l.id && at.list && r.data) {
+        const order = at.list.slice(), k = at.after != null ? order.findIndex(x => x.id === at.after) : -1;
+        order.splice(k >= 0 ? k + 1 : order.length, 0, r.data);
+        await Promise.all(order.map((x, j) => sb.from('lessons').update({ position: j }).eq('id', x.id)));
+      }
       toast('✓ تحفظ'); vLessons(V);
     };
   }
@@ -775,18 +821,20 @@
     content[key] = content[key] || [];
     const arr = content[key];
     const vis = x => ('actif' in x) ? (x.actif === false ? '<span class="pill off">مخفي</span>' : '<span class="pill paid">ظاهر</span>') : '';
-    V.innerHTML = `<div class="panel"><div class="row between"><p class="muted">${esc(S.hint || 'بدّل، زيد، ولا رتّب. ما تنساش تضغط «انشر على الموقع» في الآخر.')}</p><button class="btn gold" id="add">+ إضافة</button></div>
+    V.innerHTML = `<div class="panel"><div class="row between"><p class="muted">${esc(S.hint || 'بدّل، زيد، ولا رتّب.')} <b>✓ كل تبديل يتنشر في الموقع وحدو.</b></p><button class="btn gold" id="add">+ إضافة</button></div>
       <div>${arr.length ? arr.map((x, i) => `<div class="item"><div class="grow"><b>${esc(S.label(x))}</b>${vis(x)}<br><small>${esc(S.sub(x) || '')}</small></div>
-      <div class="row"><button class="btn line sm" data-act="up" data-i="${i}" ${i ? '' : 'disabled'}>↑</button><button class="btn line sm" data-act="edit" data-i="${i}">تعديل</button><button class="btn danger sm" data-act="del" data-i="${i}">🗑</button></div></div>`).join('') : '<p class="muted">فارغ. اضغط «إضافة».</p>'}</div></div>`;
+      <div class="row"><button class="btn line sm" title="لفوق" data-act="up" data-i="${i}" ${i ? '' : 'disabled'}>↑</button><button class="btn line sm" title="لتحت" data-act="down" data-i="${i}" ${i < arr.length - 1 ? '' : 'disabled'}>↓</button><button class="btn line sm" data-act="after" data-i="${i}">＋ بعدو</button><button class="btn line sm" data-act="edit" data-i="${i}">تعديل</button><button class="btn danger sm" data-act="del" data-i="${i}">🗑</button></div></div>`).join('') : '<p class="muted">فارغ. اضغط «إضافة».</p>'}</div></div>`;
     $('#add').onclick = () => editItem(key, -1, V);
     V.querySelectorAll('[data-act]').forEach(b => b.onclick = () => {
       const i = +b.dataset.i;
       if (b.dataset.act === 'edit') editItem(key, i, V);
-      if (b.dataset.act === 'del' && confirm(`تفسخ «${S.label(arr[i])}»؟`)) { arr.splice(i, 1); setDirty(true); vContentList(V, key); }
-      if (b.dataset.act === 'up' && i) { [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]]; setDirty(true); vContentList(V, key); }
+      if (b.dataset.act === 'del' && confirm(`تفسخ «${S.label(arr[i])}»؟`)) { arr.splice(i, 1); setDirty(true); vContentList(V, key); saveContent(); }
+      if (b.dataset.act === 'up' && i) { [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]]; setDirty(true); vContentList(V, key); saveContent(); }
+      if (b.dataset.act === 'down' && i < arr.length - 1) { [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]]; setDirty(true); vContentList(V, key); saveContent(); }
+      if (b.dataset.act === 'after') editItem(key, -1, V, i + 1);
     });
   }
-  function editItem(key, i, V) {
+  function editItem(key, i, V, insertAt) {
     const S = SCHEMAS[key], item = i >= 0 ? content[key][i] : {}, f = $('#dlg-form'), d = $('#dlg');
     f.innerHTML = `<h2>${i >= 0 ? 'تعديل' : 'إضافة'}</h2><div class="g2">${S.fields.map(x => field(x, item[x[0]] ?? '')).join('')}</div>
       <div class="row" style="justify-content:flex-end"><button class="btn line" value="cancel" formnovalidate>إلغاء</button><button class="btn gold" value="ok">حفظ</button></div>`;
@@ -804,8 +852,12 @@
         out.slug = sl; out.id = out.id || sl;
       }
       if (!out.id && !['temoignages', 'faq'].includes(key)) out.id = slug((out.titre && (out.titre.fr || out.titre.en)) || out.fr || out.en || 'item');
-      i >= 0 ? (content[key][i] = out) : content[key].push(out);
-      setDirty(true); vContentList(V, key);
+      if (i >= 0) content[key][i] = out;
+      else if (insertAt != null) content[key].splice(insertAt, 0, out);
+      else content[key].push(out);
+      // events always in date order, so a new one lands in its place by itself
+      if (key === 'evenements') content[key].sort((a, b) => `${a.date || ''} ${a.heure || ''}`.localeCompare(`${b.date || ''} ${b.heure || ''}`));
+      setDirty(true); vContentList(V, key); saveContent();
     };
   }
   function vSettings(V) {

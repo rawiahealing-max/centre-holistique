@@ -63,3 +63,7 @@ revoke execute on function public.protect_profile() from public, anon, authentic
 drop trigger if exists protect_profile on public.profiles;
 create trigger protect_profile before update on public.profiles
   for each row execute function public.protect_profile();
+
+-- 01/12/2026: sequences missing USAGE (inserts failed): free-live registration form (anon) and manual appointments (admin)
+grant usage on sequence public.live_registrations_id_seq to anon, authenticated;
+grant usage on sequence public.bookings_id_seq to authenticated;

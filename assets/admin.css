@@ -126,3 +126,5 @@ tr.click{cursor:pointer}tr.click:hover{background:#faf8fc}
 .rooms button.urgent{border-color:#e74c3c;background:#fff3f1}
 .typing{font-size:.8rem;color:var(--muted);font-style:italic;padding:2px 12px}
 .lsec{margin:14px 0 6px;padding:6px 10px;border-radius:8px;background:#fbf3e3;color:#8a5a12;font-size:.95rem}.lsec small{color:#a07a3a;font-weight:500}
+.lsec-h{margin:14px 0 6px;padding:4px 6px 4px 4px;border-radius:8px;background:#fbf3e3;flex-wrap:wrap;gap:6px}.lsec-h .lsec{margin:0;background:none}
+.rec{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
