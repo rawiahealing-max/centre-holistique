@@ -979,3 +979,10 @@ h2{font-size:clamp(1.5rem,3vw,2rem)}
   body[data-page="masterclass"]{padding-bottom:150px}
 }
 @media (prefers-reduced-motion:reduce){.mc-vip-btn,.mc-seats i,.mc-offer.vip{animation:none}}
+.mc-inst-or{margin:.2rem 0 .4rem;color:#8a5a12;font-size:.95rem}
+.mc-inst-btn{background:#fff;color:#4a3020!important;border:1.5px dashed #c9a45a;font-weight:800;margin-top:.5rem}
+.mc-inst-btn:hover{background:#fff8e8}
+.mc-inst-note{display:block;text-align:center;color:#7a6a5a;font-size:.82rem;margin-top:.35rem;line-height:1.5}
+.mc-inst{display:grid;gap:.3rem;justify-items:center}.mc-inst small{color:#efe4d4;font-size:.82rem;max-width:280px;text-align:center;line-height:1.5}
+.mc-vip .mc-inst-btn{background:rgba(255,255,255,.1);color:#f3d79a!important;border-color:#e0bf72;margin-top:0}
+.mc-f-vip-p small{color:#efe4d4;font-weight:600}

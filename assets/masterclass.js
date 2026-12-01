@@ -23,7 +23,7 @@
       offers_t: 'اختر صيغتك', most: 'الأكثر طلباً', book: 'احجز الآن',
       o1: ['3 أمسيات مباشرة عن بُعد', 'التسجيلات متاحة لك بشكل دائم', 'دفتر العمل PDF والتأملات المسجّلة وبطاقة النوايا', 'تحدّي الوفرة لمدة 21 يوماً مع مجموعة المتابعة'],
       o2: ['كل ما في الماستركلاس الكامل (3 أمسيات، التسجيلات، التأملات والكرّاسات)', '📞 مكالمة ترحيب خاصة (15 دقيقة) قبل الماستركلاس لتحديد نيتك الأساسية لعام 2027', '🌌 قراءة خريطتك الفلكية لعام 2027 كاملاً في جلسة خاصة', '🚀 جلسة خاصة «القفزة الكمية» مع راوية (60 دقيقة)', '🃏 قراءة تاروت مكتوبة لعام 2027 (12 شهراً)', '💰 شيك الوفرة 2027 مشحون بالريكي باسمك', '🌙 جلسة متابعة شخصية (30 دقيقة) في جانفي 2027', '⭐ أولوية لأسئلتك خلال الأمسيات المباشرة'],
-      vip_hero: '⭐ تجربة VIP · 7 مقاعد', vip_mini_t: 'تجربة VIP مع راوية', vip_mini_s: 'جلسات خاصة + خريطتك الفلكية 2027 + متابعة شخصية', vip_mini_cta: 'اكتشف VIP ←',
+      inst_or: 'أو على دفعتين', inst_btn: '💳 ادفع على دفعتين', inst_now: 'توّا', inst_note: 'والدفعة الثانية قبل 15 جانفي 2027. نفس المقعد ونفس الامتيازات.', vip_hero: '⭐ تجربة VIP · 7 مقاعد', vip_mini_t: 'تجربة VIP مع راوية', vip_mini_s: 'جلسات خاصة + خريطتك الفلكية 2027 + متابعة شخصية', vip_mini_cta: 'اكتشف VIP ←',
       vip_excl_t: 'ماذا تحصل عليه في VIP فقط', vip_cmp_t: 'الفرق بين الصيغتين', col_c: 'الماستركلاس', col_v: 'VIP',
       cmp: [['3 أمسيات مباشرة + التسجيلات', 1, 1], ['دفتر العمل والتأملات وبطاقة النوايا', 1, 1], ['تحدّي الوفرة 21 يوماً', 1, 1], ['مكالمة ترحيب خاصة لتحديد نيتك', 0, 1], ['قراءة خريطتك الفلكية 2027 في جلسة خاصة', 0, 1], ['جلسة «القفزة الكمية» الخاصة (60 د)', 0, 1], ['قراءة تاروت مكتوبة لـ12 شهراً', 0, 1], ['شيك الوفرة مشحون بالريكي باسمك', 0, 1], ['جلسة متابعة في جانفي (30 د)', 0, 1], ['أولوية لأسئلتك في الأمسيات', 0, 1]],
       vip_for_t: 'VIP لك إذا…', vip_for: ['تريد أن تفهم ماذا يحمل لك 2027 أنت بالتحديد، لا كلاماً عاماً', 'تحتاج مرافقة شخصية تتجاوز الأمسيات الجماعية', 'قرّرت أن تجعل 2027 سنة تحوّل حقيقي وتستثمر في نفسك'],
@@ -52,7 +52,7 @@
       offers_t: 'Choisissez votre formule', most: 'Le plus choisi', book: 'Réserver',
       o1: ['3 soirées en direct en ligne', 'Replays accessibles à vie', 'Cahier PDF, méditations enregistrées et carte d’intentions', 'Défi Abondance de 21 jours avec le groupe de suivi'],
       o2: ['Tout le contenu de la masterclass complète (3 soirées, replays, méditations et cahiers)', '📞 Un appel de bienvenue privé (15 min) avant la masterclass pour définir votre intention principale 2027', '🌌 La lecture de votre carte astrologique pour toute l’année 2027, en séance privée', '🚀 Une séance privée « Saut quantique » avec Rawia (60 min)', '🃏 Un tirage de Tarot écrit pour 2027 (12 mois)', '💰 Votre chèque d’abondance 2027 chargé en Reiki, à votre nom', '🌙 Une séance de suivi personnel (30 min) en janvier 2027', '⭐ Priorité à vos questions pendant les soirées en direct'],
-      vip_hero: '⭐ Expérience VIP · 7 places', vip_mini_t: 'L’expérience VIP avec Rawia', vip_mini_s: 'Séances privées + votre carte du ciel 2027 + suivi personnel', vip_mini_cta: 'Découvrir le VIP →',
+      inst_or: 'ou en 2 fois', inst_btn: '💳 Payer en 2 fois', inst_now: 'maintenant', inst_note: 'et le 2e paiement avant le 15 janvier 2027. Même place, mêmes avantages.', vip_hero: '⭐ Expérience VIP · 7 places', vip_mini_t: 'L’expérience VIP avec Rawia', vip_mini_s: 'Séances privées + votre carte du ciel 2027 + suivi personnel', vip_mini_cta: 'Découvrir le VIP →',
       vip_excl_t: 'Ce que vous recevez uniquement en VIP', vip_cmp_t: 'La différence entre les deux formules', col_c: 'Masterclass', col_v: 'VIP',
       cmp: [['3 soirées en direct + enregistrements', 1, 1], ['Cahier de travail, méditations et carte d’intentions', 1, 1], ['Défi abondance de 21 jours', 1, 1], ['Appel de bienvenue privé pour définir votre intention', 0, 1], ['Lecture de votre carte du ciel 2027 en séance privée', 0, 1], ['Séance privée « Saut quantique » (60 min)', 0, 1], ['Tirage de Tarot écrit pour 12 mois', 0, 1], ['Chèque d’abondance chargé en Reiki à votre nom', 0, 1], ['Séance de suivi en janvier (30 min)', 0, 1], ['Priorité à vos questions pendant les soirées', 0, 1]],
       vip_for_t: 'Le VIP est pour vous si…', vip_for: ['vous voulez savoir ce que 2027 vous réserve à vous, pas des généralités', 'vous avez besoin d’un accompagnement personnel au-delà des soirées en groupe', 'vous avez décidé de faire de 2027 une vraie année de transformation'],
@@ -81,7 +81,7 @@
       offers_t: 'Choose your option', most: 'Most popular', book: 'Book now',
       o1: ['3 live online evenings', 'Lifetime access to the replays', 'PDF workbook, recorded meditations and intention card', '21-day Abundance challenge with the support group'],
       o2: ['Everything in the full masterclass (3 evenings, replays, meditations and workbooks)', '📞 A private welcome call (15 min) before the masterclass to set your main intention for 2027', '🌌 Your astrology chart reading for the whole of 2027, in a private session', '🚀 A private “Quantum Leap” session with Rawia (60 min)', '🃏 A written Tarot reading for 2027 (12 months)', '💰 Your Reiki-charged 2027 abundance cheque, in your name', '🌙 A personal follow-up session (30 min) in January 2027', '⭐ Priority for your questions during the live evenings'],
-      vip_hero: '⭐ VIP experience · 7 seats', vip_mini_t: 'The VIP experience with Rawia', vip_mini_s: 'Private sessions + your 2027 birth chart + personal follow-up', vip_mini_cta: 'Discover VIP →',
+      inst_or: 'or in 2 payments', inst_btn: '💳 Pay in 2 instalments', inst_now: 'now', inst_note: 'and the 2nd payment before January 15, 2027. Same seat, same benefits.', vip_hero: '⭐ VIP experience · 7 seats', vip_mini_t: 'The VIP experience with Rawia', vip_mini_s: 'Private sessions + your 2027 birth chart + personal follow-up', vip_mini_cta: 'Discover VIP →',
       vip_excl_t: 'What you get only in VIP', vip_cmp_t: 'The difference between the two options', col_c: 'Masterclass', col_v: 'VIP',
       cmp: [['3 live evenings + recordings', 1, 1], ['Workbook, meditations and intention card', 1, 1], ['21-day abundance challenge', 1, 1], ['Private welcome call to set your intention', 0, 1], ['Your 2027 birth chart reading in a private session', 0, 1], ['Private “Quantum Leap” session (60 min)', 0, 1], ['Written Tarot reading for 12 months', 0, 1], ['Reiki-charged abundance cheque in your name', 0, 1], ['Follow-up session in January (30 min)', 0, 1], ['Priority for your questions during the evenings', 0, 1]],
       vip_for_t: 'VIP is for you if…', vip_for: ['you want to know what 2027 holds for you personally, not generalities', 'you need personal support beyond the group evenings', 'you have decided to make 2027 a real year of transformation'],
@@ -112,12 +112,15 @@
     // two offers = the course levels (prices set in the dashboard: 🎓 courses)
     const c = course(), lv = (c && c.niveaux) || [], money = window.CH ? window.CH.money : (p => p && p.eur + ' €');
     const L = window.CH ? window.CH.L : (v => v && v.ar);
+    const inst = lv[2] && lv[2].tranche ? lv[2] : null;
     const tndOf = pr => (pr && pr.tnd && window.CH) ? window.CH.fmtMoney(+pr.tnd, 'tnd') : money(pr);
     const priceHtml = pr => { const a = tndOf(pr), b = money(pr); return b && b !== a ? `${a} <small class="mc-alt">(≈ ${b})</small>` : a; };
     $('#k-offers').innerHTML = [0, 1].filter(i => lv[i]).map(i => `<article class="mc-offer${i === 1 ? ' vip' : ''}">${i === 1 ? `<span class="mc-badge">${esc(m('vip_kicker'))}</span>` : `<span class="mc-badge soft">${esc(m('most'))}</span>`}
         <h3>${esc(L(lv[i].nom))}</h3><div class="mc-price">${priceHtml(lv[i].prix)}${lv[i].prix_full ? ` <s class="mc-old">${tndOf(lv[i].prix_full)}</s>` : ''}</div>${lv[i].prix_full ? `<p class="mc-early">${esc(m('early_badge'))} · ${esc(m('early_then'))} <bdi>${tndOf(lv[i].prix_full)}</bdi></p>` : ''}
+        ${i && inst ? `<p class="mc-inst-or">${esc(m('inst_or'))}: <b><bdi>2 × ${tndOf(inst.prix)}</bdi></b></p>` : ''}
         <ul>${m(i ? 'o2' : 'o1').map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-        <button class="btn ${i ? 'btn-gold' : 'btn-primary'} btn-block" data-mc="${i}">${esc(m('book'))}</button></article>`).join('');
+        <button class="btn ${i ? 'btn-gold' : 'btn-primary'} btn-block" data-mc="${i}">${esc(m('book'))}</button>
+        ${i && inst ? `<button class="btn btn-block mc-inst-btn" data-mc="2">${esc(m('inst_btn'))} · <bdi>${tndOf(inst.prix)}</bdi> ${esc(m('inst_now'))}</button><small class="mc-inst-note">${esc(m('inst_note'))}</small>` : ''}</article>`).join('');
     const tz = (window.CH && window.CH.tz) || Intl.DateTimeFormat().resolvedOptions().timeZone;
     // hero "everything at a glance" card: dates, time, place, recordings, language and price
     const fx = $('#k-facts');
@@ -130,7 +133,7 @@
         ${p0 ? `<div class="mc-f-price"><span>${esc(m('f_price'))}</span><strong>${p0}</strong>${lv[0] && lv[0].prix_full ? `<s class="mc-old">${tndOf(lv[0].prix_full)}</s>` : ''}${p0alt && p0alt !== p0 ? `<small class="mc-alt">≈ ${p0alt}</small>` : ''}${lv[0] && lv[0].prix_full ? `<small class="mc-early">${esc(m('early_badge'))} · ${esc(m('early_then'))} <bdi>${tndOf(lv[0].prix_full)}</bdi></small>` : ''}</div>` : ''}
         <ul class="mc-f-list">${row('📅', 'f_dates', 'f_dates_v')}${row('🕗', 'f_time', 'f_time_v')}${localT}${row('💻', 'f_where', 'f_where_v')}${row('🎧', 'f_rec', 'f_rec_v')}${row('🗣️', 'f_lang', 'f_lang_v')}</ul>
         <button class="btn btn-gold btn-block" data-mc="0">${esc(m('book'))}${p0 ? ' · ' + p0 : ''}</button>
-        ${lv[1] ? `<a class="mc-f-vip" href="#vip"><span class="mc-f-vip-k">⭐ VIP · 🔒 ${esc(m('vip_seats'))}</span><b>${esc(m('vip_mini_t'))}</b><small>${esc(m('vip_mini_s'))}</small><span class="mc-f-vip-p"><bdi>${p1}</bdi> · ${esc(m('vip_mini_cta'))}</span></a>` : ''}
+        ${lv[1] ? `<a class="mc-f-vip" href="#vip"><span class="mc-f-vip-k">⭐ VIP · 🔒 ${esc(m('vip_seats'))}</span><b>${esc(m('vip_mini_t'))}</b><small>${esc(m('vip_mini_s'))}</small><span class="mc-f-vip-p"><bdi>${p1}</bdi>${inst ? ` <small>(${esc(m('inst_or'))} <bdi>2 × ${tndOf(inst.prix)}</bdi>)</small>` : ''} · ${esc(m('vip_mini_cta'))}</span></a>` : ''}
         <a class="mc-f-more" href="#offres">${esc(m('f_compare'))}</a>
         <p class="mc-f-dl">⏳ ${esc(m('f_deadline'))}</p>`;
     }
@@ -155,11 +158,12 @@
         <ul class="mc-vip-excl">${m('o2').slice(1).map(x => { const mt = x.match(/^(\p{Extended_Pictographic}\uFE0F?)\s*(.*)$/u); return `<li><span class="ic">${esc(mt ? mt[1] : '✨')}</span><span>${esc(mt ? mt[2] : x)}</span></li>`; }).join('')}</ul>
         <ol class="mc-vip-steps">${m('vip_journey').map(([t, d]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ol>
         <h3 class="mc-vip-h3">${esc(m('vip_cmp_t'))}</h3>
-        <div class="mc-cmp-wrap"><table class="mc-cmp"><thead><tr><th></th><th>${esc(m('col_c'))}<small><bdi>${tndOf(lv[0].prix)}</bdi></small></th><th class="v">⭐ ${esc(m('col_v'))}<small><bdi>${tndOf(lv[1].prix)}</bdi></small></th></tr></thead>
+        <div class="mc-cmp-wrap"><table class="mc-cmp"><thead><tr><th></th><th>${esc(m('col_c'))}<small><bdi>${tndOf(lv[0].prix)}</bdi></small></th><th class="v">⭐ ${esc(m('col_v'))}<small><bdi>${tndOf(lv[1].prix)}</bdi>${inst ? `<br>${esc(m('inst_or'))} <bdi>2 × ${tndOf(inst.prix)}</bdi>` : ''}</small></th></tr></thead>
           <tbody>${m('cmp').map(([t, a, b]) => `<tr><td>${esc(t)}</td><td>${a ? '✓' : '<span class="no">—</span>'}</td><td class="v">${b ? '✓' : '—'}</td></tr>`).join('')}</tbody></table></div>
         <div class="mc-vip-for"><h3 class="mc-vip-h3">${esc(m('vip_for_t'))}</h3><ul>${m('vip_for').map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
         <div class="mc-vip-buy"><div><strong>${priceHtml(lv[1].prix)}</strong><span class="mc-vip-seats">🔒 ${esc(m('vip_seats'))}</span></div>
         <button class="btn btn-gold btn-lg" data-mc="1">${esc(m('vip_cta'))}</button>
+        ${inst ? `<div class="mc-inst"><button class="btn mc-inst-btn" data-mc="2">${esc(m('inst_btn'))} · <bdi>${tndOf(inst.prix)}</bdi> ${esc(m('inst_now'))}</button><small>${esc(m('inst_note'))}</small></div>` : ''}
         <a class="btn mc-vip-wa" target="_blank" rel="noopener" href="https://wa.me/21626660344?text=${encodeURIComponent(m('vip_wa_msg'))}">${esc(m('vip_wa'))}</a></div>`;
     }
     $('#k-faq').innerHTML = m('faq').map(([q, r]) => `<details><summary>${esc(q)}</summary><p>${esc(r)}</p></details>`).join('');
