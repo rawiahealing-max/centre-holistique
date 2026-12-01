@@ -23,6 +23,11 @@
       offers_t: 'اختر صيغتك', most: 'الأكثر طلباً', book: 'احجز الآن',
       o1: ['3 أمسيات مباشرة عن بُعد', 'التسجيلات متاحة لك بشكل دائم', 'دفتر العمل PDF والتأملات المسجّلة وبطاقة النوايا', 'تحدّي الوفرة لمدة 21 يوماً مع مجموعة المتابعة'],
       o2: ['كل ما في الماستركلاس الكامل (3 أمسيات، التسجيلات، التأملات والكرّاسات)', '📞 مكالمة ترحيب خاصة (15 دقيقة) قبل الماستركلاس لتحديد نيتك الأساسية لعام 2027', '🌌 قراءة خريطتك الفلكية لعام 2027 كاملاً في جلسة خاصة', '🚀 جلسة خاصة «القفزة الكمية» مع راوية (60 دقيقة)', '🃏 قراءة تاروت مكتوبة لعام 2027 (12 شهراً)', '💰 شيك الوفرة 2027 مشحون بالريكي باسمك', '🌙 جلسة متابعة شخصية (30 دقيقة) في جانفي 2027', '⭐ أولوية لأسئلتك خلال الأمسيات المباشرة'],
+      vip_hero: '⭐ تجربة VIP · 7 مقاعد', vip_mini_t: 'تجربة VIP مع راوية', vip_mini_s: 'جلسات خاصة + خريطتك الفلكية 2027 + متابعة شخصية', vip_mini_cta: 'اكتشف VIP ←',
+      vip_excl_t: 'ماذا تحصل عليه في VIP فقط', vip_cmp_t: 'الفرق بين الصيغتين', col_c: 'الماستركلاس', col_v: 'VIP',
+      cmp: [['3 أمسيات مباشرة + التسجيلات', 1, 1], ['دفتر العمل والتأملات وبطاقة النوايا', 1, 1], ['تحدّي الوفرة 21 يوماً', 1, 1], ['مكالمة ترحيب خاصة لتحديد نيتك', 0, 1], ['قراءة خريطتك الفلكية 2027 في جلسة خاصة', 0, 1], ['جلسة «القفزة الكمية» الخاصة (60 د)', 0, 1], ['قراءة تاروت مكتوبة لـ12 شهراً', 0, 1], ['شيك الوفرة مشحون بالريكي باسمك', 0, 1], ['جلسة متابعة في جانفي (30 د)', 0, 1], ['أولوية لأسئلتك في الأمسيات', 0, 1]],
+      vip_for_t: 'VIP لك إذا…', vip_for: ['تريد أن تفهم ماذا يحمل لك 2027 أنت بالتحديد، لا كلاماً عاماً', 'تحتاج مرافقة شخصية تتجاوز الأمسيات الجماعية', 'قرّرت أن تجعل 2027 سنة تحوّل حقيقي وتستثمر في نفسك'],
+      vip_wa: '💬 اسأل راوية عن VIP على واتساب', vip_wa_msg: 'السلام عليكم راوية 🌿 نحب نحجز مقعد VIP في ماستركلاس 2027، ممكن تفاصيل أكثر؟', vip_left: 'مقاعد VIP',
       vip_kicker: '⭐ تجربة VIP · 7 مقاعد فقط', vip_t: 'رحلة شخصية معك، لا مجرّد ماستركلاس', vip_s: 'لأن الصيغة VIP فيها جلسات خاصة ومتابعة شخصية مع راوية، العدد محدود بـ 7 أشخاص فقط، حتى يأخذ كل واحد الوقت والاهتمام الذي يستحقه.', vip_seats: '7 مقاعد فقط', vip_cta: 'احجز مقعدك VIP', vip_journey: [['قبل', 'مكالمة ترحيب خاصة (15 دقيقة) نحدّد فيها نيتك الأساسية لعام 2027، ثم نحضّر خريطتك الفلكية.'], ['خلال', 'الأمسيات الثلاث مع أولوية لأسئلتك، وجلسة «القفزة الكمية» الخاصة (60 دقيقة) وقراءة خريطتك الفلكية لعام 2027.'], ['بعد', 'قراءة تاروت مكتوبة لـ 12 شهراً، شيك الوفرة مشحون باسمك، وجلسة متابعة شخصية (30 دقيقة) في جانفي 2027.']], f_vip_seats: '7 مقاعد فقط',
       times_t: 'المواعيد بتوقيتك', times_s: 'تُعرض المواعيد تلقائياً حسب البلد الذي تتصفّح منه.', tunis: 'بتوقيت تونس',
       about_t: 'من تقدّم الماستركلاس؟', about: 'راوية غربال معالجة شمولية ومرشدة روحية، ترافق الأفراد والمجموعات منذ أكثر من 8 سنوات بالريكي والثيتا هيلينغ وأكسس بارز والسجلات الأكاشية. أسلوبها يجمع بين العمق والبساطة، في مساحة آمنة وخالية من الأحكام.',
@@ -47,6 +52,11 @@
       offers_t: 'Choisissez votre formule', most: 'Le plus choisi', book: 'Réserver',
       o1: ['3 soirées en direct en ligne', 'Replays accessibles à vie', 'Cahier PDF, méditations enregistrées et carte d’intentions', 'Défi Abondance de 21 jours avec le groupe de suivi'],
       o2: ['Tout le contenu de la masterclass complète (3 soirées, replays, méditations et cahiers)', '📞 Un appel de bienvenue privé (15 min) avant la masterclass pour définir votre intention principale 2027', '🌌 La lecture de votre carte astrologique pour toute l’année 2027, en séance privée', '🚀 Une séance privée « Saut quantique » avec Rawia (60 min)', '🃏 Un tirage de Tarot écrit pour 2027 (12 mois)', '💰 Votre chèque d’abondance 2027 chargé en Reiki, à votre nom', '🌙 Une séance de suivi personnel (30 min) en janvier 2027', '⭐ Priorité à vos questions pendant les soirées en direct'],
+      vip_hero: '⭐ Expérience VIP · 7 places', vip_mini_t: 'L’expérience VIP avec Rawia', vip_mini_s: 'Séances privées + votre carte du ciel 2027 + suivi personnel', vip_mini_cta: 'Découvrir le VIP →',
+      vip_excl_t: 'Ce que vous recevez uniquement en VIP', vip_cmp_t: 'La différence entre les deux formules', col_c: 'Masterclass', col_v: 'VIP',
+      cmp: [['3 soirées en direct + enregistrements', 1, 1], ['Cahier de travail, méditations et carte d’intentions', 1, 1], ['Défi abondance de 21 jours', 1, 1], ['Appel de bienvenue privé pour définir votre intention', 0, 1], ['Lecture de votre carte du ciel 2027 en séance privée', 0, 1], ['Séance privée « Saut quantique » (60 min)', 0, 1], ['Tirage de Tarot écrit pour 12 mois', 0, 1], ['Chèque d’abondance chargé en Reiki à votre nom', 0, 1], ['Séance de suivi en janvier (30 min)', 0, 1], ['Priorité à vos questions pendant les soirées', 0, 1]],
+      vip_for_t: 'Le VIP est pour vous si…', vip_for: ['vous voulez savoir ce que 2027 vous réserve à vous, pas des généralités', 'vous avez besoin d’un accompagnement personnel au-delà des soirées en groupe', 'vous avez décidé de faire de 2027 une vraie année de transformation'],
+      vip_wa: '💬 Poser une question sur le VIP (WhatsApp)', vip_wa_msg: 'Bonjour Rawia 🌿 Je souhaite réserver une place VIP pour la Masterclass 2027, pouvez-vous m’en dire plus ?', vip_left: 'places VIP',
       vip_kicker: '⭐ Expérience VIP · 7 places seulement', vip_t: 'Un accompagnement personnel, pas seulement une masterclass', vip_s: 'Parce que la formule VIP comprend des séances privées et un suivi personnel avec Rawia, elle est limitée à 7 personnes, pour que chacun reçoive le temps et l’attention qu’il mérite.', vip_seats: '7 places seulement', vip_cta: 'Réserver ma place VIP', vip_journey: [['Avant', 'Un appel de bienvenue privé (15 min) pour définir votre intention principale 2027, puis la préparation de votre carte astrologique.'], ['Pendant', 'Les 3 soirées avec priorité à vos questions, la séance privée « Saut quantique » (60 min) et la lecture de votre carte astrologique 2027.'], ['Après', 'Un tirage de Tarot écrit pour 12 mois, votre chèque d’abondance chargé à votre nom et une séance de suivi personnel (30 min) en janvier 2027.']], f_vip_seats: '7 places seulement',
       times_t: 'Les horaires chez vous', times_s: 'Les horaires s’affichent automatiquement selon le pays depuis lequel vous consultez la page.', tunis: 'heure de Tunisie',
       about_t: 'Qui anime la masterclass ?', about: 'Rawia Ghorbel est thérapeute holistique et guide spirituelle. Depuis plus de 8 ans, elle accompagne personnes et groupes avec le Reiki, le ThetaHealing®, les Access Bars® et les Annales Akashiques, avec profondeur et simplicité, dans un espace sûr et sans jugement.',
@@ -71,6 +81,11 @@
       offers_t: 'Choose your option', most: 'Most popular', book: 'Book now',
       o1: ['3 live online evenings', 'Lifetime access to the replays', 'PDF workbook, recorded meditations and intention card', '21-day Abundance challenge with the support group'],
       o2: ['Everything in the full masterclass (3 evenings, replays, meditations and workbooks)', '📞 A private welcome call (15 min) before the masterclass to set your main intention for 2027', '🌌 Your astrology chart reading for the whole of 2027, in a private session', '🚀 A private “Quantum Leap” session with Rawia (60 min)', '🃏 A written Tarot reading for 2027 (12 months)', '💰 Your Reiki-charged 2027 abundance cheque, in your name', '🌙 A personal follow-up session (30 min) in January 2027', '⭐ Priority for your questions during the live evenings'],
+      vip_hero: '⭐ VIP experience · 7 seats', vip_mini_t: 'The VIP experience with Rawia', vip_mini_s: 'Private sessions + your 2027 birth chart + personal follow-up', vip_mini_cta: 'Discover VIP →',
+      vip_excl_t: 'What you get only in VIP', vip_cmp_t: 'The difference between the two options', col_c: 'Masterclass', col_v: 'VIP',
+      cmp: [['3 live evenings + recordings', 1, 1], ['Workbook, meditations and intention card', 1, 1], ['21-day abundance challenge', 1, 1], ['Private welcome call to set your intention', 0, 1], ['Your 2027 birth chart reading in a private session', 0, 1], ['Private “Quantum Leap” session (60 min)', 0, 1], ['Written Tarot reading for 12 months', 0, 1], ['Reiki-charged abundance cheque in your name', 0, 1], ['Follow-up session in January (30 min)', 0, 1], ['Priority for your questions during the evenings', 0, 1]],
+      vip_for_t: 'VIP is for you if…', vip_for: ['you want to know what 2027 holds for you personally, not generalities', 'you need personal support beyond the group evenings', 'you have decided to make 2027 a real year of transformation'],
+      vip_wa: '💬 Ask Rawia about VIP on WhatsApp', vip_wa_msg: 'Hello Rawia 🌿 I would like to book a VIP seat for the 2027 Masterclass, could you tell me more?', vip_left: 'VIP seats',
       vip_kicker: '⭐ VIP experience · only 7 seats', vip_t: 'A personal journey, not just a masterclass', vip_s: 'Because the VIP option includes private sessions and personal follow-up with Rawia, it is limited to 7 people, so everyone gets the time and attention they deserve.', vip_seats: 'Only 7 seats', vip_cta: 'Book my VIP seat', vip_journey: [['Before', 'A private welcome call (15 min) to set your main intention for 2027, then the preparation of your astrology chart.'], ['During', 'The 3 evenings with priority for your questions, the private “Quantum Leap” session (60 min) and your 2027 astrology chart reading.'], ['After', 'A 12-month written Tarot reading, your abundance cheque charged in your name and a personal follow-up session (30 min) in January 2027.']], f_vip_seats: 'Only 7 seats',
       times_t: 'Times where you live', times_s: 'Times are shown automatically for the country you are browsing from.', tunis: 'Tunisia time',
       about_t: 'Who leads the masterclass?', about: 'Rawia Ghorbel is a holistic therapist and spiritual guide. For over 8 years she has supported individuals and groups with Reiki, ThetaHealing®, Access Bars® and the Akashic Records, with depth and simplicity, in a safe, judgment-free space.',
@@ -112,23 +127,40 @@
       const localT = !recorded() && fmtWhen(SESSIONS[0], tz) !== fmtWhen(SESSIONS[0], 'Africa/Tunis')
         ? `<li class="mc-f-local"><span class="mc-f-ic" aria-hidden="true">🌍</span><div><span>${esc(new Date(SESSIONS[0]).toLocaleTimeString(lg() === 'ar' ? 'ar-TN' : lg() === 'fr' ? 'fr-FR' : 'en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit' }))} · ${esc(tz)}</span></div></li>` : '';
       fx.innerHTML = `<h2 class="mc-f-t">${esc(m('f_title'))}</h2>
-        ${p0 ? `<div class="mc-f-price"><span>${esc(m('f_price'))}</span><strong>${p0}</strong>${lv[0] && lv[0].prix_full ? `<s class="mc-old">${tndOf(lv[0].prix_full)}</s>` : ''}${p0alt && p0alt !== p0 ? `<small class="mc-alt">≈ ${p0alt}</small>` : ''}${lv[0] && lv[0].prix_full ? `<small class="mc-early">${esc(m('early_badge'))} · ${esc(m('early_then'))} <bdi>${tndOf(lv[0].prix_full)}</bdi></small>` : ''}${p1 ? `<small><a href="#vip" class="mc-f-vip">${esc(m('f_vip'))} <b>${p1}</b> · 🔒 ${esc(m('f_vip_seats'))}</a></small>` : ''}</div>` : ''}
+        ${p0 ? `<div class="mc-f-price"><span>${esc(m('f_price'))}</span><strong>${p0}</strong>${lv[0] && lv[0].prix_full ? `<s class="mc-old">${tndOf(lv[0].prix_full)}</s>` : ''}${p0alt && p0alt !== p0 ? `<small class="mc-alt">≈ ${p0alt}</small>` : ''}${lv[0] && lv[0].prix_full ? `<small class="mc-early">${esc(m('early_badge'))} · ${esc(m('early_then'))} <bdi>${tndOf(lv[0].prix_full)}</bdi></small>` : ''}</div>` : ''}
         <ul class="mc-f-list">${row('📅', 'f_dates', 'f_dates_v')}${row('🕗', 'f_time', 'f_time_v')}${localT}${row('💻', 'f_where', 'f_where_v')}${row('🎧', 'f_rec', 'f_rec_v')}${row('🗣️', 'f_lang', 'f_lang_v')}</ul>
         <button class="btn btn-gold btn-block" data-mc="0">${esc(m('book'))}${p0 ? ' · ' + p0 : ''}</button>
+        ${lv[1] ? `<a class="mc-f-vip" href="#vip"><span class="mc-f-vip-k">⭐ VIP · 🔒 ${esc(m('vip_seats'))}</span><b>${esc(m('vip_mini_t'))}</b><small>${esc(m('vip_mini_s'))}</small><span class="mc-f-vip-p"><bdi>${p1}</bdi> · ${esc(m('vip_mini_cta'))}</span></a>` : ''}
         <a class="mc-f-more" href="#offres">${esc(m('f_compare'))}</a>
         <p class="mc-f-dl">⏳ ${esc(m('f_deadline'))}</p>`;
     }
     // show the price on the main hero button too (visible on the first screen on phones)
     const heroCta = document.querySelector('.hero-cta [data-k="cta"]');
     if (heroCta && lv[0]) heroCta.innerHTML = `${esc(m('cta'))} · <bdi><b>${tndOf(lv[0].prix)}</b></bdi>`;
+    const hc = document.querySelector('.hero-cta');
+    if (hc && lv[1]) { let vb = hc.querySelector('.mc-vip-btn'); if (!vb) { vb = document.createElement('a'); vb.className = 'btn mc-vip-btn'; vb.href = '#vip'; hc.appendChild(vb); } vb.textContent = m('vip_hero'); }
+    // sticky bar on phones: both options always one tap away
+    let sb2 = document.getElementById('mc-sticky');
+    if (lv[0]) {
+      if (!sb2) { sb2 = document.createElement('div'); sb2.id = 'mc-sticky'; sb2.className = 'mc-sticky'; document.body.appendChild(sb2); }
+      sb2.innerHTML = `<button class="btn btn-primary" data-mc="0">${esc(m('cta'))} · <bdi>${tndOf(lv[0].prix)}</bdi></button>${lv[1] ? `<a class="btn mc-vip-btn" href="#vip">⭐ VIP</a>` : ''}`;
+    }
     $('#k-times').innerHTML = recorded() ? '' : SESSIONS.map((s, i) => `<li><b>${esc(m('days')[i][0].split(' · ')[0])}</b><span>${esc(fmtWhen(s, tz))}</span>${fmtWhen(s, tz) !== fmtWhen(s, 'Africa/Tunis') ? `<small>${esc(fmtWhen(s, 'Africa/Tunis'))} (${esc(m('tunis'))})</small>` : ''}</li>`).join('');
     const vx = $('#k-vip');
     if (vx && lv[1]) {
       vx.hidden = false;
       vx.innerHTML = `<div class="mc-vip-head"><span class="mc-vip-k">${esc(m('vip_kicker'))}</span><h2>${esc(m('vip_t'))}</h2><p>${esc(m('vip_s'))}</p></div>
+        <div class="mc-seats" aria-label="7 ${esc(m('vip_left'))}">${'<i>✦</i>'.repeat(7)}<span>7 ${esc(m('vip_left'))}</span></div>
+        <h3 class="mc-vip-h3">${esc(m('vip_excl_t'))}</h3>
+        <ul class="mc-vip-excl">${m('o2').slice(1).map(x => { const mt = x.match(/^(\p{Extended_Pictographic}\uFE0F?)\s*(.*)$/u); return `<li><span class="ic">${esc(mt ? mt[1] : '✨')}</span><span>${esc(mt ? mt[2] : x)}</span></li>`; }).join('')}</ul>
         <ol class="mc-vip-steps">${m('vip_journey').map(([t, d]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ol>
+        <h3 class="mc-vip-h3">${esc(m('vip_cmp_t'))}</h3>
+        <div class="mc-cmp-wrap"><table class="mc-cmp"><thead><tr><th></th><th>${esc(m('col_c'))}<small><bdi>${tndOf(lv[0].prix)}</bdi></small></th><th class="v">⭐ ${esc(m('col_v'))}<small><bdi>${tndOf(lv[1].prix)}</bdi></small></th></tr></thead>
+          <tbody>${m('cmp').map(([t, a, b]) => `<tr><td>${esc(t)}</td><td>${a ? '✓' : '<span class="no">—</span>'}</td><td class="v">${b ? '✓' : '—'}</td></tr>`).join('')}</tbody></table></div>
+        <div class="mc-vip-for"><h3 class="mc-vip-h3">${esc(m('vip_for_t'))}</h3><ul>${m('vip_for').map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
         <div class="mc-vip-buy"><div><strong>${priceHtml(lv[1].prix)}</strong><span class="mc-vip-seats">🔒 ${esc(m('vip_seats'))}</span></div>
-        <button class="btn btn-gold" data-mc="1">${esc(m('vip_cta'))}</button></div>`;
+        <button class="btn btn-gold btn-lg" data-mc="1">${esc(m('vip_cta'))}</button>
+        <a class="btn mc-vip-wa" target="_blank" rel="noopener" href="https://wa.me/21626660344?text=${encodeURIComponent(m('vip_wa_msg'))}">${esc(m('vip_wa'))}</a></div>`;
     }
     $('#k-faq').innerHTML = m('faq').map(([q, r]) => `<details><summary>${esc(q)}</summary><p>${esc(r)}</p></details>`).join('');
     const portrait = window.CH && window.CH.getData() && (window.CH.getData().settings || {}).portrait;
