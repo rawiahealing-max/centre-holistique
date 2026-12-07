@@ -3,13 +3,13 @@
   const M = {
     ar: { chip: '🧘 تأملات موجّهة', h1: 'خذ نفساً… وعُد إلى ذاتك', intro: 'تأملات صوتية وفيديو للنوم، الصباح، القلق، الشاكرات والقمر. بعضها مجاني للجميع، والباقي حصري لأعضاء الدائرة ✨',
       empty: 'تأملات جديدة قريباً 🌙', cta_t: 'افتح كل التأملات ✨', cta_d: 'انضم إلى الدائرة الشهرية واحصل على كل التأملات الخاصة، التسجيلات والشات مع المجتمع.', cta_join: 'انضم إلى الدائرة', cta_login: 'لدي حساب',
-      all: 'الكل', free: 'مجاني', members: 'للأعضاء', play: '▶ استمع', watch: '▶ شاهد', locked: '🔒 للأعضاء', audio: 'صوت', video: 'فيديو' },
+      all: 'الكل', free: 'مجاني', members: 'للأعضاء', play: '▶ استمع', watch: '▶ شاهد', locked: '🔒 للأعضاء', audio: 'صوت', video: 'فيديو', book: 'احجز جلسة' },
     fr: { chip: '🧘 Méditations guidées', h1: 'Respirez… et revenez à vous', intro: "Méditations audio et vidéo pour le sommeil, le matin, l'anxiété, les chakras et la lune. Certaines sont gratuites, les autres réservées aux membres du Cercle ✨",
       empty: 'De nouvelles méditations arrivent bientôt 🌙', cta_t: 'Débloquez toutes les méditations ✨', cta_d: 'Rejoignez le Cercle mensuel : toutes les méditations exclusives, les replays et le chat de la communauté.', cta_join: 'Rejoindre le Cercle', cta_login: "J'ai un compte",
-      all: 'Toutes', free: 'Gratuit', members: 'Membres', play: '▶ Écouter', watch: '▶ Regarder', locked: '🔒 Membres', audio: 'Audio', video: 'Vidéo' },
+      all: 'Toutes', free: 'Gratuit', members: 'Membres', play: '▶ Écouter', watch: '▶ Regarder', locked: '🔒 Membres', audio: 'Audio', video: 'Vidéo', book: 'Réserver une séance' },
     en: { chip: '🧘 Guided meditations', h1: 'Breathe… and come back to yourself', intro: 'Audio and video meditations for sleep, mornings, anxiety, chakras and the moon. Some are free for everyone, the rest are exclusive to Circle members ✨',
       empty: 'New meditations coming soon 🌙', cta_t: 'Unlock every meditation ✨', cta_d: 'Join the monthly Circle for all exclusive meditations, replays and the community chat.', cta_join: 'Join the Circle', cta_login: 'I have an account',
-      all: 'All', free: 'Free', members: 'Members', play: '▶ Listen', watch: '▶ Watch', locked: '🔒 Members', audio: 'Audio', video: 'Video' }
+      all: 'All', free: 'Free', members: 'Members', play: '▶ Listen', watch: '▶ Watch', locked: '🔒 Members', audio: 'Audio', video: 'Video', book: 'Book a session' }
   };
   const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
   const lg = () => (window.CH ? window.CH.getLang() : 'ar');
@@ -43,7 +43,7 @@
           ${x.duration ? `<span class="online-pill">⏱ ${esc(x.duration)}</span>` : ''}</div>
         <div class="pbody"><span class="lec-type">${esc(c ? L(c) : '')}${c ? ' · ' : ''}${esc(m(x.kind))}</span>
           <div class="ptitle">${esc(L(x.title))}</div><p class="pdesc">${esc(L(x.description))}</p>
-          <div class="pfoot">${x.locked ? `<a class="btn btn-soft add" href="index.html#cercle">${esc(m('locked'))}</a>` : `<button class="btn btn-primary add" data-play="${x.id}">${esc(m(x.kind === 'video' ? 'watch' : 'play'))}</button>`}</div>
+          <div class="pfoot">${x.locked ? `<a class="btn btn-soft add" href="index.html#cercle">${esc(m('locked'))}</a>` : `<button class="btn btn-primary add" data-play="${x.id}">${esc(m(x.kind === 'video' ? 'watch' : 'play'))}</button>`}${x.members_only ? '' : ` <a class="btn btn-soft add" href="consultation.html">${esc(m('book'))}</a>`}</div>
         </div></article>`;
     }).join('');
   }

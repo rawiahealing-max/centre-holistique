@@ -56,7 +56,8 @@
     { "id": "anxiete", "ar": "القلق والضغط", "fr": "Anxiété & stress", "en": "Anxiety & stress" },
     { "id": "chakras", "ar": "الشاكرات", "fr": "Chakras", "en": "Chakras" },
     { "id": "lune", "ar": "القمر", "fr": "Lune", "en": "Moon" },
-    { "id": "guerison", "ar": "الشفاء الداخلي", "fr": "Guérison intérieure", "en": "Inner healing" }
+    { "id": "guerison", "ar": "الشفاء الداخلي", "fr": "Guérison intérieure", "en": "Inner healing" },
+    { "id": "concentration", "ar": "التركيز", "fr": "Concentration", "en": "Focus" }
   ],
   "categories": [
     { "id": "energie", "ar": "جلسات طاقية", "fr": "Soins énergétiques", "en": "Energy healing" },
