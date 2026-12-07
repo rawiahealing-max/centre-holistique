@@ -26,7 +26,8 @@
       book_eyebrow: 'حجز موعد', book_title: 'احجز جلستك مباشرة', book_text: 'املأ الاستمارة وسيصلني طلبك على واتساب، وأؤكد لك الموعد في أقرب وقت. التوقيت يُحتسب حسب بلدك تلقائياً.',
       f_name: 'الاسم واللقب *', f_phone: 'الهاتف / واتساب (مع رمز البلد) *', f_choice: 'الجلسة أو الدورة *', f_date: 'التاريخ المفضّل', f_time: 'الوقت (بتوقيتك)', tz_yours: 'توقيتك:', f_mode: 'الطريقة', f_msg: 'رسالتك / نيّتك', f_consent: 'أوافق على أن يتم التواصل معي لتأكيد الطلب.', f_note: 'ملاحظة', f_email: 'البريد الإلكتروني (للقراءة المكتوبة)', f_question: 'سؤالك أو موضوع القراءة', f_birth: 'تاريخ الميلاد (اختياري)',
       mode_online: 'أونلاين (فيديو)', mode_center: 'في المركز بصفاقس، تونس', choose: '— اختر —',
-      send_wa: 'إرسال عبر واتساب', send_order: 'إرسال الطلب عبر واتساب', add_cart: 'أضف للسلة', add: 'أضف للسلة', choose_reading: 'اختر نوع القراءة ←',
+      send_wa: 'إرسال عبر واتساب', send_order: 'تأكيد الحجز',
+      co_email: 'البريد الإلكتروني *', co_pass: 'كلمة السرّ (6 أحرف على الأقل) *', co_pass_login: 'كلمة السرّ *', co_acc_new: 'أنشئ حسابك باش توصلك الدورة والتسجيلات في «فضائي»', co_acc_login: 'ادخل لحسابك', co_have: 'عندي حساب ← دخول', co_new: 'ما عنديش حساب ← حساب جديد', co_logged: '✓ داخل بحساب:', err_email: 'البريد الإلكتروني غير صحيح', err_pass: 'كلمة السرّ لازم 6 أحرف على الأقل', err_exists: 'هذا البريد عندو حساب. اضغط «عندي حساب ← دخول».', err_login: 'البريد أو كلمة السرّ غالطين، ولا البريد مازال ما تأكّدش.', co_wait: '… لحظة', co_confirm_mail: '📩 بعثنالك إيميل لتأكيد حسابك: اضغط على الرابط اللي فيه باش تنجم تدخل لـ«فضائي».', co_wa_btn: '📲 ابعث تفاصيل الطلب على واتساب (اختياري)', add_cart: 'أضف للسلة', add: 'أضف للسلة', choose_reading: 'اختر نوع القراءة ←',
       faq_title: 'أسئلة شائعة', follow_title: 'تابعني يومياً', follow_text: 'نصائح، طاقة اليوم، قراءات مجانية ولايفات على شبكات التواصل.',
       install: '📲 ثبّت التطبيق', install_ios: 'على iPhone: اضغط زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية».',
       footer_contact: 'تواصل', footer_links: 'روابط', footer_admin: 'لوحة التحكم', rights: 'جميع الحقوق محفوظة.', legal: 'الشروط والخصوصية', more: 'اقرأ أكثر ←', about_page: 'تعرّف على راوية غربال ←', directions: 'كيف تصل إلى المركز ←', nl_eyebrow: 'ابقَ على تواصل 💌', nl_title: 'احصل على جديدنا وكل العروض', nl_text: 'دورات جديدة، أحداث الشهر، عروض خاصة بالمشتركين فقط وطاقة كل شهر… تصلك مباشرة في بريدك.', nl_name: 'اسمك', nl_email: 'بريدك الإلكتروني', nl_btn: 'اشترك ✨', nl_ok: '✓ شكراً! أنت الآن من عائلة Centre Holistique 💜 ستصلك كل الأخبار والعروض.', nl_go: '🌿 اكتشف الجلسات', nl_err: 'الرجاء كتابة بريد إلكتروني صحيح.', nl_privacy: 'لا رسائل مزعجة. يمكنك إلغاء الاشتراك في أي وقت.', accept_terms: 'بإرسال الطلب، أنت توافق على', disclaimer: 'العلاجات الشمولية مكمّلة ولا تعوّض الاستشارة الطبية.',
@@ -75,7 +76,8 @@
       book_eyebrow: 'Réservation', book_title: 'Réservez votre séance', book_text: "Remplissez le formulaire : votre demande m'arrive sur WhatsApp et je vous confirme rapidement. Le fuseau horaire est calculé automatiquement.",
       f_name: 'Nom complet *', f_phone: 'Téléphone / WhatsApp (avec indicatif) *', f_choice: 'Séance ou formation *', f_date: 'Date souhaitée', f_time: 'Heure (chez vous)', tz_yours: 'Votre fuseau :', f_mode: 'Format', f_msg: 'Votre message / intention', f_consent: "J'accepte d'être recontacté(e) pour confirmer ma demande.", f_note: 'Note', f_email: 'E-mail (pour une lecture écrite)', f_question: 'Votre question ou le thème du tirage', f_birth: 'Date de naissance (facultatif)',
       mode_online: 'En ligne (visio)', mode_center: 'Au centre à Sfax (Tunisie)', choose: '— Choisir —',
-      send_wa: 'Envoyer via WhatsApp', send_order: 'Envoyer la commande via WhatsApp', add_cart: 'Ajouter au panier', add: 'Ajouter', choose_reading: 'Choisir le tirage →',
+      send_wa: 'Envoyer via WhatsApp', send_order: 'Confirmer la réservation',
+      co_email: 'E-mail *', co_pass: 'Mot de passe (6 caractères min.) *', co_pass_login: 'Mot de passe *', co_acc_new: 'Créez votre compte pour recevoir la formation et les replays dans « Mon espace »', co_acc_login: 'Connectez-vous à votre compte', co_have: "J'ai déjà un compte → connexion", co_new: 'Pas de compte → en créer un', co_logged: '✓ Connecté(e) :', err_email: 'E-mail invalide', err_pass: 'Le mot de passe doit contenir au moins 6 caractères', err_exists: 'Cet e-mail a déjà un compte. Cliquez sur « J\'ai déjà un compte ».', err_login: 'E-mail ou mot de passe incorrect, ou e-mail pas encore confirmé.', co_wait: '… un instant', co_confirm_mail: '📩 Un e-mail de confirmation vous a été envoyé : cliquez sur le lien pour accéder à « Mon espace ».', co_wa_btn: '📲 Envoyer le détail sur WhatsApp (facultatif)', add_cart: 'Ajouter au panier', add: 'Ajouter', choose_reading: 'Choisir le tirage →',
       faq_title: 'Questions fréquentes', follow_title: 'Suivez-moi au quotidien', follow_text: "Conseils, énergie du jour, tirages gratuits et lives sur les réseaux sociaux.",
       install: "📲 Installer l'application", install_ios: "Sur iPhone : touchez Partager ⬆️ puis « Sur l'écran d'accueil ».",
       footer_contact: 'Contact', footer_links: 'Liens', footer_admin: 'Espace admin', rights: 'Tous droits réservés.', legal: 'Mentions légales & CGV', more: 'En savoir plus →', about_page: 'Découvrir Rawia Ghorbel →', directions: 'Itinéraire vers le centre →', nl_eyebrow: 'Restons en contact 💌', nl_title: 'Recevez nos nouveautés et toutes nos offres', nl_text: 'Nouvelles formations, événements du mois, offres réservées aux abonnés et énergie du mois… directement dans votre boîte mail.', nl_name: 'Votre prénom', nl_email: 'Votre e-mail', nl_btn: 'Je m’inscris ✨', nl_ok: '✓ Merci ! Vous faites maintenant partie de la famille Centre Holistique 💜 Vous recevrez toutes nos nouveautés et offres.', nl_go: '🌿 Découvrir les séances', nl_err: 'Merci d’indiquer un e-mail valide.', nl_privacy: 'Pas de spam. Désinscription possible à tout moment.', accept_terms: 'En envoyant, vous acceptez les', disclaimer: 'Les soins holistiques sont complémentaires et ne remplacent pas un avis médical.',
@@ -124,7 +126,8 @@
       book_eyebrow: 'Booking', book_title: 'Book your session', book_text: 'Fill in the form: your request reaches me on WhatsApp and I confirm quickly. Your time zone is handled automatically.',
       f_name: 'Full name *', f_phone: 'Phone / WhatsApp (with country code) *', f_choice: 'Session or training *', f_date: 'Preferred date', f_time: 'Time (your time)', tz_yours: 'Your time zone:', f_mode: 'Format', f_msg: 'Your message / intention', f_consent: 'I agree to be contacted to confirm my request.', f_note: 'Note', f_email: 'Email (for written readings)', f_question: 'Your question or reading topic', f_birth: 'Date of birth (optional)',
       mode_online: 'Online (video)', mode_center: 'At the centre in Sfax, Tunisia', choose: '— Choose —',
-      send_wa: 'Send via WhatsApp', send_order: 'Send order via WhatsApp', add_cart: 'Add to cart', add: 'Add to cart', choose_reading: 'Choose reading →',
+      send_wa: 'Send via WhatsApp', send_order: 'Confirm booking',
+      co_email: 'Email *', co_pass: 'Password (min. 6 characters) *', co_pass_login: 'Password *', co_acc_new: 'Create your account to receive the course and replays in “My space”', co_acc_login: 'Sign in to your account', co_have: 'I have an account → sign in', co_new: 'No account → create one', co_logged: '✓ Signed in:', err_email: 'Invalid email', err_pass: 'Password must be at least 6 characters', err_exists: 'This email already has an account. Click “I have an account”.', err_login: 'Wrong email or password, or email not confirmed yet.', co_wait: '… one moment', co_confirm_mail: '📩 We sent you a confirmation email: click the link to access “My space”.', co_wa_btn: '📲 Send the details on WhatsApp (optional)', add_cart: 'Add to cart', add: 'Add to cart', choose_reading: 'Choose reading →',
       faq_title: 'FAQ', follow_title: 'Follow me daily', follow_text: 'Tips, daily energy, free readings and lives on social media.',
       install: '📲 Install the app', install_ios: 'On iPhone: tap Share ⬆️ then "Add to Home Screen".',
       footer_contact: 'Contact', footer_links: 'Links', footer_admin: 'Admin', rights: 'All rights reserved.', legal: 'Legal & terms', more: 'Learn more →', about_page: 'Meet Rawia Ghorbel →', directions: 'Directions to the centre →', nl_eyebrow: 'Stay in touch 💌', nl_title: 'Get our news and all our offers', nl_text: 'New trainings, monthly events, subscriber-only offers and the energy of the month… straight to your inbox.', nl_name: 'Your first name', nl_email: 'Your email', nl_btn: 'Subscribe ✨', nl_ok: '✓ Thank you! You are now part of the Centre Holistique family 💜 You will receive all our news and offers.', nl_go: '🌿 Explore sessions', nl_err: 'Please enter a valid email.', nl_privacy: 'No spam. Unsubscribe anytime.', accept_terms: 'By sending, you accept the', disclaimer: 'Holistic sessions are complementary and do not replace medical advice.',
@@ -616,6 +619,48 @@
     }
     return need.length ? box : null;
   }
+  // ---- account inside the cart: the client signs up (or signs in) while booking ----
+  let coMode = 'new';
+  function cartAccount() {
+    const f = $('#checkout'); if (!f) return;
+    let box = $('#co-acc');
+    if (!box) {
+      box = document.createElement('div'); box.id = 'co-acc'; box.className = 'co-acc'; f.querySelector('.form-error').before(box);
+      document.head.insertAdjacentHTML('beforeend', '<style>.co-acc{border:1px solid #ecdcbc;background:#fbf6ec;border-radius:14px;padding:10px 12px;margin:8px 0;display:grid;gap:6px}.co-acc p{margin:0;font-size:.92em}.co-acc a{color:#9a6b1f;font-weight:600}.co-logged b{word-break:break-all}</style>');
+    }
+    if (USER) { box.innerHTML = `<p class="co-logged">${esc(t('co_logged'))} <b dir="ltr">${esc(USER.email || '')}</b></p>`; return; }
+    const keep = { e: box.querySelector('[name=co_email]')?.value || '', p: box.querySelector('[name=co_pass]')?.value || '' };
+    box.innerHTML = `<p class="co-acc-title"><b>${esc(t(coMode === 'new' ? 'co_acc_new' : 'co_acc_login'))}</b></p>
+      <label><span>${esc(t('co_email'))}</span><input name="co_email" type="email" dir="ltr" autocomplete="email" value="${esc(keep.e)}"></label>
+      <label><span>${esc(t(coMode === 'new' ? 'co_pass' : 'co_pass_login'))}</span><input name="co_pass" type="password" dir="ltr" autocomplete="${coMode === 'new' ? 'new-password' : 'current-password'}" value="${esc(keep.p)}"></label>
+      <p><a href="#" data-comode="${coMode === 'new' ? 'login' : 'new'}">${esc(t(coMode === 'new' ? 'co_have' : 'co_new'))}</a></p>`;
+  }
+  document.addEventListener('click', e => { const m = e.target.closest('[data-comode]'); if (!m) return; e.preventDefault(); coMode = m.dataset.comode; cartAccount(); });
+  // returns true when the order can go on; signs up / signs in the client first
+  async function cartAuth(f, nom, tel, err) {
+    if (USER || !window.sb) return { ok: true };
+    const email = (f.co_email?.value || '').trim().toLowerCase(), pass = f.co_pass?.value || '';
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = t('err_email'); err.hidden = false; return { ok: false }; }
+    if (pass.length < 6) { err.textContent = t('err_pass'); err.hidden = false; return { ok: false }; }
+    if (coMode === 'login') {
+      const { data, error } = await window.sb.auth.signInWithPassword({ email, password: pass });
+      if (error) { err.textContent = t('err_login'); err.hidden = false; return { ok: false }; }
+      USER = data.user; return { ok: true, email };
+    }
+    const { data, error } = await window.sb.auth.signUp({ email, password: pass, options: {
+      data: { full_name: nom, phone: tel, country: '' }, emailRedirectTo: location.origin + '/account.html' } });
+    if (error) {
+      if (/registered|exists/i.test(error.message)) { coMode = 'login'; cartAccount(); err.textContent = t('err_exists'); }
+      else err.textContent = error.message;
+      err.hidden = false; return { ok: false };
+    }
+    // Supabase answers an already-registered e-mail with a user that has no identities
+    if (data.user && Array.isArray(data.user.identities) && !data.user.identities.length) { coMode = 'login'; cartAccount(); err.textContent = t('err_exists'); err.hidden = false; return { ok: false }; }
+    if (data.session) { USER = data.user; return { ok: true, email }; }
+    return { ok: true, email, confirm: true };
+  }
+  if (window.sb) window.sb.auth.onAuthStateChange((_ev, session) => { USER = session?.user || null; cartAccount(); });
+
   function renderCart() {
     if (!DATA) return;
     const lines = cartLines(), n = lines.length;
@@ -627,7 +672,7 @@
         <button data-rm="${esc(c.key)}" aria-label="✕">✕</button></div>`).join('');
     const tot = totals(lines);
     $('#cart-total').textContent = tot;
-    if (n) cartSlot();
+    if (n) { cartSlot(); cartAccount(); }
   }
   function totals(lines) {
     const by = {}; lines.forEach(({ p }) => { if (p) by[p.c] = (by[p.c] || 0) + p.v; });
@@ -652,6 +697,12 @@
     const sbox = cartSlot();
     if (sbox && !window.CHSlots.value(sbox)) { err.textContent = window.CHSlots.need(); err.hidden = false; sbox.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     err.hidden = true;
+    const sbtn = f.querySelector('button[type=submit]'), slabel = sbtn.textContent;
+    sbtn.disabled = true; sbtn.textContent = t('co_wait');
+    let acc;
+    try { acc = await cartAuth(f, nom, tel, err); } catch (x) { acc = { ok: false }; err.textContent = String(x.message || x); err.hidden = false; }
+    sbtn.disabled = false; sbtn.textContent = slabel;
+    if (!acc.ok) return;
     const lines = cartLines();
     let booking_id = null, slot = null;
     if (sbox) {
@@ -664,10 +715,11 @@
       `${t('w_total')}: ${totals(lines)}`, `${t('lbl_name')}: ${nom}`, `${t('lbl_phone')}: ${tel}`, `${t('lbl_tz')}: ${TZ}`, `${t('w_lang')}: ${lang.toUpperCase()}`];
     if (slot) out.push(`📅 ${slot.labelLocal}`, `🇹🇳 ${slot.labelTunis}`);
     if (f.message.value.trim()) out.push(`${t('f_note')}: ${f.message.value.trim()}`);
-    saveOrder({ name: nom, phone: tel, note: [slot && `📅 ${slot.labelTunis}`, f.message.value.trim()].filter(Boolean).join('\n'), total: totals(lines), booking_id,
+    if (acc.email) out.push(`✉️ ${acc.email}`);
+    await saveOrder({ name: nom, phone: tel, email: acc.email || '', note: [slot && `📅 ${slot.labelTunis}`, f.message.value.trim()].filter(Boolean).join('\n'), total: totals(lines), booking_id,
       items: lines.map(({ c, it, p, fmt }) => ({ type: c.type, id: c.id, format: c.format, title: L(it.titre), price: p ? fmtMoney(p.v, p.c) : '', option: fmt })) });
     const tot = totals(lines);
-    sendWA(out);
+    lastWA = out; lastConfirm = !!acc.confirm;   // WhatsApp is now optional (button in the payment window)
     cart = []; store.set('ch_cart2', cart); renderCart(); closeCart();
     showPay(tot);
   });
@@ -774,9 +826,10 @@
   ];
   const payAll = () => (DATA?.paiements || PAY_DEFAULT).filter(p => p.actif !== false && (p.details || p.lien));
   function payMethods(zone) { return payAll().filter(p => p.zone === zone || p.zone === 'both'); }
+  let lastWA = null, lastConfirm = false;
   function payHTML(total, sent) {
     const list = payMethods(payZone);
-    return `${sent ? `<p class="pay-sent">${esc(t('pay_order_sent'))}</p>` : ''}
+    return `${sent ? `<p class="pay-sent">${esc(t('pay_order_sent'))}</p>` : ''}${sent && lastConfirm ? `<p class="pay-sent">${esc(t('co_confirm_mail'))}</p>` : ''}
       ${total ? `<div class="pay-total"><span>${esc(t('pay_total'))}</span><b>${esc(total)}</b></div>` : ''}
       <div class="pay-tabs"><button data-pz="tn" class="${payZone === 'tn' ? 'active' : ''}">${esc(t('pay_tn'))}</button><button data-pz="intl" class="${payZone === 'intl' ? 'active' : ''}">${esc(t('pay_intl'))}</button></div>
       ${list.length ? '' : `<p class="pay-none">${esc(t('pay_none'))}</p>`}
@@ -786,6 +839,7 @@
           ${p.lien ? `<a class="btn btn-primary" href="${esc(p.lien)}" target="_blank" rel="noopener">${esc(t('pay_payoneer_btn'))}</a>` : ''}</div></details>`).join('')}</div>
       <p class="pay-after">${esc(t('pay_after'))}</p>
       <a class="btn btn-primary btn-block" href="${esc($('#chat').href)}?text=${encodeURIComponent('📸 ' + t('pay_proof_btn').replace(/^\S+\s/, '') + (total ? ' — ' + total : ''))}" target="_blank" rel="noopener">${esc(t('pay_proof_btn'))}</a>
+      ${sent && lastWA ? `<button type="button" class="btn btn-wa btn-block" data-sendwa>${esc(t('co_wa_btn'))}</button>` : ''}
       <a class="btn btn-wa btn-block" href="${esc($('#chat').href)}?text=${encodeURIComponent(t('wa_pay_msg') + (total ? ' (' + total + ')' : ''))}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg> ${esc(t('wa_contact'))}</a>`;
   }
   function showPay(total) {
@@ -808,6 +862,7 @@
   document.addEventListener('click', async e => {
     const pz = e.target.closest('[data-pz]');
     if (pz) { payZone = pz.dataset.pz; const d = $('#paydlg'); if (d && d.open && d.contains(pz)) d.querySelector('.paydlg-body').innerHTML = payHTML(d.dataset.total, true); else renderPayInline(); return; }
+    if (e.target.closest('[data-sendwa]') && lastWA) { sendWA(lastWA); return; }
     const cp = e.target.closest('[data-copy]');
     if (cp && cp.closest('.pay-details')) { try { await navigator.clipboard.writeText(cp.dataset.copy); } catch {} const o = cp.textContent; cp.textContent = t('copied'); setTimeout(() => cp.textContent = o, 1500); }
   });
