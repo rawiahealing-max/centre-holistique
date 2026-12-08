@@ -115,15 +115,31 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.centreholistique.net/formations/reiki-usui.html</loc>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://www.centreholistique.net/formations/karuna-reiki.html</loc>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.centreholistique.net/formations/prana-healing.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.centreholistique.net/formations/kundalini-reiki.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.centreholistique.net/formations/jourouh-toufoula.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.centreholistique.net/formations/alaqat-wa3iya.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.centreholistique.net/formations/karma-3oqoud.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.centreholistique.net/formations/qouwat-al-sou2al.html</loc>
     <priority>0.7</priority>
   </url>
 </urlset>
