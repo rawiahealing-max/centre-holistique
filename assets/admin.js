@@ -489,7 +489,44 @@
   }
 
   // ================= UPLOAD helper =================
+  // big course videos → protected Cloudflare R2 storage, sent in 20 MB pieces (resumes a piece up to 3 times)
+  async function uploadVideoR2(file, folder) {
+    const api = window.VIDEO_API;
+    const { data } = await sb.auth.getSession();
+    const token = data && data.session && data.session.access_token;
+    const call = async (path, opt) => {
+      const r = await fetch(api + path, { ...opt, headers: { authorization: 'Bearer ' + token, ...(opt.headers || {}) } });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.message || j.error || ('HTTP ' + r.status));
+      return j;
+    };
+    const ext = (file.name.split('.').pop() || 'mp4').toLowerCase().replace(/[^a-z0-9]/g, '') || 'mp4';
+    const base = file.name.replace(/\.[^.]+$/, '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'video';
+    const path = `${folder.replace(/\/$/, '')}/${Date.now().toString(36)}-${base}.${ext}`;
+    const SIZE = 20 * 1024 * 1024, total = Math.ceil(file.size / SIZE);
+    let up = null;
+    try {
+      up = await call('/mpu/create', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ path, contentType: file.type || 'video/mp4' }) });
+      const parts = [];
+      for (let i = 0; i < total; i++) {
+        toast(`⏳ نرفعو الفيديو… ${Math.round((i / total) * 100)}% — ما تسكّريش الصفحة`);
+        const q = `/mpu/part?key=${encodeURIComponent(up.key)}&uploadId=${encodeURIComponent(up.uploadId)}&part=${i + 1}`;
+        let res = null, err = null;
+        for (let t = 0; t < 3 && !res; t++) { try { res = await call(q, { method: 'PUT', body: file.slice(i * SIZE, (i + 1) * SIZE) }); } catch (e) { err = e; } }
+        if (!res) throw err;
+        parts.push(res);
+      }
+      await call('/mpu/complete', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: up.key, uploadId: up.uploadId, parts }) });
+      toast('✓ الفيديو ترفع (محمي)');
+      return { path: 'r2/' + up.key, url: '' };
+    } catch (e) {
+      if (up) call('/mpu/abort', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: up.key, uploadId: up.uploadId }) }).catch(() => {});
+      toast('خطأ في رفع الفيديو: ' + e.message);
+      return null;
+    }
+  }
   async function uploadFile(file, bucket, folder) {
+    if (window.VIDEO_API && bucket === 'private' && /^courses\//.test(folder || '') && /^video\//.test(file.type || '')) return uploadVideoR2(file, folder);
     if (file.size > 50 * 1024 * 1024) { toast('الملف أكبر من 50 ميغا. للفيديوات الكبار استعمل YouTube (Non répertorié).'); return null; }
     const ext = (file.name.split('.').pop() || 'bin').toLowerCase().replace(/[^a-z0-9]/g, '');
     const base = file.name.replace(/\.[^.]+$/, '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').slice(0, 40) || 'file';
@@ -565,7 +602,7 @@
       ${field(['title', 'عنوان الدرس', 'i'], l.title)}
       <label>النوع<select name="kind">${[['video', '🎬 فيديو'], ['audio', '🎧 صوت'], ['pdf', '📄 PDF'], ['image', '🖼️ صورة'], ['text', '📝 نص'], ['link', '🔗 رابط']].map(([k, n]) => `<option value="${k}" ${l.kind === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
       <label class="full">رابط (YouTube، Vimeo، Zoom، Drive…)<input name="url" dir="ltr" value="${esc(l.url || '')}" placeholder="https://youtu.be/…"></label>
-      ${uplField('storage_path', 'ولا ارفع ملف (صوت، كتيّب PDF، صورة، فيديو صغير — حتى 50 ميغا)', l.storage_path, 'audio/*,video/*,application/pdf,image/*', 'private', 'courses/' + lessonCourse, 'path', 'الملفات هاذي محمية: ما يشوفهمش كان اللي شرا الدورة.')}
+      ${uplField('storage_path', (window.VIDEO_API ? 'ولا ارفع ملف (فيديو بأي حجم، صوت، كتيّب PDF، صورة)' : 'ولا ارفع ملف (صوت، كتيّب PDF، صورة، فيديو صغير — حتى 50 ميغا)'), l.storage_path, 'audio/*,video/*,application/pdf,image/*', 'private', 'courses/' + lessonCourse, 'path', 'الملفات هاذي محمية: ما يشوفهمش كان اللي شرا الدورة.')}
       ${window.MediaRecorder && navigator.mediaDevices ? `<div class="full rec"><button type="button" class="btn line" id="rec-btn">🎙️ سجّلي صوت (فويس) من هنا</button> <span id="rec-st" class="hint"></span><audio id="rec-play" controls hidden style="width:100%;margin-top:6px"></audio></div>` : ''}
       ${field(['body', 'نص / شرح (اختياري)', 'it'], l.body)}</div>
       <div class="row" style="justify-content:flex-end"><button class="btn line" value="cancel" formnovalidate>إلغاء</button><button class="btn gold" value="ok">حفظ</button></div>`;
