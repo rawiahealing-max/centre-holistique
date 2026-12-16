@@ -30,9 +30,25 @@ window.fileUrl = async function (path) {
   if (!window.sb) return '';
   const [bucket, ...rest] = path.split('/');
   const key = rest.join('/');
+  if (bucket === 'r2') return window.videoUrl(key);
   if (bucket === 'public') return window.sb.storage.from('public').getPublicUrl(key).data.publicUrl;
   const { data } = await window.sb.storage.from('private').createSignedUrl(key, 60 * 60 * 3);
   return data ? data.signedUrl : '';
+};
+
+// Protected course videos (Cloudflare R2). Address of the Worker that checks the purchase — see cloudflare/video-worker.
+window.VIDEO_API = '';
+// a link to a protected video that works for a few hours, only for a student who bought the course (or the admin)
+window.videoUrl = async function (key) {
+  if (!window.sb || !window.VIDEO_API) return '';
+  const { data } = await window.sb.auth.getSession();
+  const token = data && data.session && data.session.access_token;
+  if (!token) return '';
+  try {
+    const r = await fetch(window.VIDEO_API + '/sign', { method: 'POST', headers: { authorization: 'Bearer ' + token, 'content-type': 'application/json' }, body: JSON.stringify({ path: key }) });
+    if (!r.ok) return '';
+    return (await r.json()).url || '';
+  } catch (e) { return ''; }
 };
 
 // YouTube / Vimeo → embeddable URL
