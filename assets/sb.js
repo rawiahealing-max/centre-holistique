@@ -790,5 +790,9 @@ Pour un accompagnement plus profond, le [soin énergétique](soin-energetique-sf
     const c = (D.formations || []).find(f => f.id === 'reiki-niveau-1');
     if (c) { c.date = ''; c.duree = { ar: 'يومان · التاريخ على الطلب', fr: '2 jours · date sur demande', en: '2 days · date on request' }; }
   });
+  // masterclass page removed from the site (Rawia's choice, 18 Dec 2026): no course card links to it any more
+  once('masterclass-page-removed-2026-12-18', () => {
+    (D.formations || []).forEach(f => { if (f.lien === 'masterclass-2027.html') f.lien = ''; });
+  });
   return changed;
 };
