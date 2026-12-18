@@ -228,10 +228,10 @@
       "description": { "ar": "لايف مفتوح للجميع على إنستغرام. اسألوا كل ما تريدون!", "fr": "Live ouvert à tous sur Instagram. Posez toutes vos questions !", "en": "Open live on Instagram for everyone. Ask me anything!" } }
   ],
   "formations": [
-    { "id": "reiki-niveau-1", "icone": "hands", "theme": "gold", "image": "", "date": "2026-12-12", "places": "12", "nouveau": true, "actif": true,
+    { "id": "reiki-niveau-1", "icone": "hands", "theme": "gold", "image": "", "date": "", "places": "12", "nouveau": true, "actif": true,
       "titre": { "ar": "تكوين ريكي أوسوي – المستوى 1", "fr": "Formation Reiki Usui – Niveau 1", "en": "Usui Reiki Training – Level 1" },
       "categorie": { "ar": "ريكي", "fr": "Reiki", "en": "Reiki" },
-      "duree": { "ar": "يومان", "fr": "2 jours", "en": "2 days" },
+      "duree": { "ar": "يومان · التاريخ على الطلب", "fr": "2 jours · date sur demande", "en": "2 days · date on request" },
       "mode": { "ar": "حضوري + أونلاين", "fr": "Présentiel + en ligne", "en": "In person + online" },
       "prix": { "tnd": "450", "eur": "180", "usd": "195" },
       "ancien_prix": { "tnd": "", "eur": "", "usd": "" },

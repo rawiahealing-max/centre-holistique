@@ -785,5 +785,10 @@ Pour un accompagnement plus profond, le [soin énergétique](soin-energetique-sf
   });
   once('remove-example-testimonial', () => {    D.temoignages = (D.temoignages || []).filter(t => !(t.nom === '—' || /مثال|Exemple|Example/.test(JSON.stringify(t.service || ''))));
   });
+  // Reiki Usui level 1: the 12 Dec date has passed; no fixed date, on request (Rawia's choice, 18 Dec 2026)
+  once('reiki-n1-on-request-2026-12-18', () => {
+    const c = (D.formations || []).find(f => f.id === 'reiki-niveau-1');
+    if (c) { c.date = ''; c.duree = { ar: 'يومان · التاريخ على الطلب', fr: '2 jours · date sur demande', en: '2 days · date on request' }; }
+  });
   return changed;
 };
