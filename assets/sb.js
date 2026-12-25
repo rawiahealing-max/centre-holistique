@@ -821,7 +821,7 @@ Pour un accompagnement plus profond, le [soin énergétique](soin-energetique-sf
     D.formations = D.formations || [];
     if (D.formations.some(f => f.id === 'sahwa')) return;
     D.formations.push({
-      id: 'sahwa', icone: 'lotus', theme: 'gold', image: '', nouveau: true, actif: true, places: '', date: '2027-01-25',
+      id: 'sahwa', icone: 'lotus', theme: 'gold', image: '', nouveau: true, actif: true, places: '', date: '',
       lien: 'sahwa.html',
       categorie: { ar: 'كورس أونلاين مسجّل', fr: 'Formation en ligne enregistrée', en: 'Recorded online course' },
       titre: { ar: 'كورس الصحوة: الوصول إلى الذات – المستوى 1', fr: 'Al-Sahwa : retrouver son être – niveau 1', en: 'Al-Sahwa: reaching the Self – level 1' },
