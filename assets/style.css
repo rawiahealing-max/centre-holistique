@@ -1003,3 +1003,4 @@ h2{font-size:clamp(1.5rem,3vw,2rem)}
 .ccard .lv-pick{margin:0}
 .ccard.featured{position:relative}.cstar{position:absolute;top:-12px;inset-inline-end:18px;background:var(--gold);color:#2a1d05;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px}
 .pack-list{margin:.2rem 0 .6rem;padding-inline-start:1.2rem;text-align:start;line-height:1.9;color:var(--ink);font-size:.95rem}.pack-list li::marker{color:var(--primary);font-weight:800}
+.promo-bar{display:block;text-align:center;background:linear-gradient(90deg,#c9a45a,#e8cf8f,#c9a45a);color:#2a1d05;font-weight:600;font-size:.95rem;padding:.55rem 1rem;text-decoration:none}.promo-bar:hover{filter:brightness(1.05)}
