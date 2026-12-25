@@ -34,3 +34,5 @@
 .sh-pay-price{font-size:1.8rem;font-weight:800;color:#8a5a12;margin:.2rem 0}
 .sh-pay-actions{justify-content:flex-start}
 @media (max-width:720px){.sh-next{grid-template-columns:1fr}}
+
+.sh-steps{text-align:start;margin:.6rem 0 1rem;padding-inline-start:1.3rem;line-height:1.9}
