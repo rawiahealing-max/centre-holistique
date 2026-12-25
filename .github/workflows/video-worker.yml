@@ -4,7 +4,7 @@
 name: Deploy video worker
 on:
   push:
-    branches: [main, video-r2]
+    branches: [main, video-r2, sahwa-page]
     paths: ['cloudflare/video-worker/**', '.github/workflows/video-worker.yml']
   workflow_dispatch:
 permissions:
