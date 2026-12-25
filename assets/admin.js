@@ -565,7 +565,7 @@
       ${field(['title', 'عنوان الدرس', 'i'], l.title)}
       <label>النوع<select name="kind">${[['video', '🎬 فيديو'], ['audio', '🎧 صوت'], ['pdf', '📄 PDF'], ['image', '🖼️ صورة'], ['text', '📝 نص'], ['link', '🔗 رابط']].map(([k, n]) => `<option value="${k}" ${l.kind === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
       <label class="full">رابط (YouTube، Vimeo، Zoom، Drive…)<input name="url" dir="ltr" value="${esc(l.url || '')}" placeholder="https://youtu.be/…"></label>
-      ${uplField('storage_path', 'ولا ارفع ملف (صوت، كتيّب PDF، صورة، فيديو صغير — حتى 50 ميغا)', l.storage_path, 'audio/*,video/*,application/pdf,image/*', 'private', 'courses/' + lessonCourse, 'path', 'الملفات هاذي محمية: ما يشوفهمش كان اللي شرا الدورة.')}
+      ${uplField('storage_path', 'ولا ارفع ملف (صوت، كتيّب PDF، صورة، فيديو صغير — حتى 50 ميغا)', l.storage_path, 'audio/*,video/*,application/pdf,image/*', 'private', 'courses/' + lessonCourse, 'path', 'الملفات هاذي محمية: ما يشوفهمش كان اللي شرا الدورة. فيديو كبير في Cloudflare R2؟ اكتبي هنا r2/ وبعدها اسم الملف كيف ما هو في R2، مثلاً: r2/sahwa/01-intro.mp4')}
       ${window.MediaRecorder && navigator.mediaDevices ? `<div class="full rec"><button type="button" class="btn line" id="rec-btn">🎙️ سجّلي صوت (فويس) من هنا</button> <span id="rec-st" class="hint"></span><audio id="rec-play" controls hidden style="width:100%;margin-top:6px"></audio></div>` : ''}
       ${field(['body', 'نص / شرح (اختياري)', 'it'], l.body)}</div>
       <div class="row" style="justify-content:flex-end"><button class="btn line" value="cancel" formnovalidate>إلغاء</button><button class="btn gold" value="ok">حفظ</button></div>`;

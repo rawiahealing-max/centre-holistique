@@ -31,6 +31,11 @@ window.fileUrl = async function (path) {
   const [bucket, ...rest] = path.split('/');
   const key = rest.join('/');
   if (bucket === 'public') return window.sb.storage.from('public').getPublicUrl(key).data.publicUrl;
+  // course videos in Cloudflare R2 (private): a short-lived link, only for enrolled students
+  if (bucket === 'r2') {
+    try { const { data, error } = await window.sb.functions.invoke('r2-url', { body: { path } }); return error || !data ? '' : (data.url || ''); }
+    catch (e) { return ''; }
+  }
   const { data } = await window.sb.storage.from('private').createSignedUrl(key, 60 * 60 * 3);
   return data ? data.signedUrl : '';
 };
