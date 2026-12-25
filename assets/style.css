@@ -987,3 +987,17 @@ h2{font-size:clamp(1.5rem,3vw,2rem)}
 .mc-inst{display:grid;gap:.3rem;justify-items:center}.mc-inst small{color:#efe4d4;font-size:.82rem;max-width:280px;text-align:center;line-height:1.5}
 .mc-vip .mc-inst-btn{background:rgba(255,255,255,.1);color:#f3d79a!important;border-color:#e0bf72;margin-top:0}
 .mc-f-vip-p small{color:#efe4d4;font-weight:600}
+
+/* courses section: academy-style cards */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.ccard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px;text-align:start}
+.ccard.featured{border:2px solid var(--primary);box-shadow:0 10px 30px -18px rgba(91,52,131,.45)}
+.ctag{align-self:flex-start;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--primary-l);color:var(--primary-d)}
+.ccard h3{margin:4px 0 0;font-size:21px;line-height:1.4}
+.ccard .cdesc{margin:0;color:var(--muted);font-size:15.5px}
+.cmeta{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px;margin-top:auto}
+.cprice{font-size:22px;font-weight:800;color:var(--ink)}
+.cprice .old{font-size:15px;font-weight:500;color:var(--muted);text-decoration:line-through;margin-inline-start:.5rem}
+.cbtn{display:block;width:100%;text-align:center;text-decoration:none;background:var(--primary);color:#fff;padding:12px;border-radius:12px;font-weight:700;border:1.5px solid var(--primary);font:inherit;font-weight:700;cursor:pointer}
+.cbtn.ghost{background:transparent;color:var(--primary)}
+.ccard .lv-pick{margin:0}

@@ -379,20 +379,21 @@
     const row = $('#formations-row'); if (!row) return;
     const fs = (DATA.formations || []).filter(f => f.actif !== false).sort((a, b) => (a.date || '').localeCompare(b.date || ''));
     $('#formations').hidden = !fs.length;
+    // featured (new) courses first, then by date
+    fs.sort((a, b) => (b.nouveau ? 1 : 0) - (a.nouveau ? 1 : 0));
     row.innerHTML = fs.map(f => {
       const lv = levels(f);
       return `
-      <article class="pcard">
-        ${media(f, L(f.categorie), f.nouveau ? `<span class="new">${esc(t('new'))}</span>` : '')}
-        <div class="pbody">
-          <div class="ptitle">${esc(L(f.titre))}</div>
-          <div class="pmeta">${f.date ? `<span>📅 ${esc(fmtDate(f.date))}</span>` : ''}${L(f.duree) ? `<span>⏱ ${esc(L(f.duree))}</span>` : ''}${L(f.mode) ? `<span>📍 ${esc(L(f.mode))}</span>` : ''}${f.places ? `<span>👥 ${esc(f.places)} ${esc(t('places'))}</span>` : ''}</div>
-          <p class="pdesc">${esc(L(f.description))}</p>
-          ${f.lien ? `<a class="more-link" href="${esc(f.lien)}">${esc(t('program'))}</a>` : ''}
-          ${lv.length ? `<label class="lv-pick"><span>${esc(t('level'))}</span><select data-lv="${esc(f.id)}">${lv.map((x, i) => `<option value="${i}">${esc(L(x.nom))} — ${money(x.prix)}</option>`).join('')}</select></label>` : ''}
-          <div class="pfoot"><span class="price" data-lvprice="${esc(f.id)}">${money(lv.length ? lv[0].prix : f.prix)}${!lv.length && money(f.ancien_prix) ? `<span class="old">${money(f.ancien_prix)}</span>` : ''}</span>
-            <button class="btn btn-soft add" data-add="formations" data-id="${esc(f.id)}" data-format="${lv.length ? '0' : ''}">${esc(t('add'))}</button></div>
-        </div></article>`;
+      <article class="ccard${f.nouveau ? ' featured' : ''}">
+        <span class="ctag">${esc(L(f.categorie) || t('nav_formations'))}</span>
+        <h3>${esc(L(f.titre))}</h3>
+        <p class="cdesc">${esc(L(f.description))}</p>
+        <div class="cmeta">${f.date ? `<span>🗓 ${esc(fmtDate(f.date))}</span>` : ''}${L(f.duree) ? `<span>⏳ ${esc(L(f.duree))}</span>` : ''}${L(f.mode) ? `<span>🎥 ${esc(L(f.mode))}</span>` : ''}${f.places ? `<span>👥 ${esc(f.places)} ${esc(t('places'))}</span>` : ''}</div>
+        ${lv.length ? `<label class="lv-pick"><span>${esc(t('level'))}</span><select data-lv="${esc(f.id)}">${lv.map((x, i) => `<option value="${i}">${esc(L(x.nom))} — ${money(x.prix)}</option>`).join('')}</select></label>` : ''}
+        <div class="cprice" data-lvprice="${esc(f.id)}">${money(lv.length ? lv[0].prix : f.prix)}${!lv.length && money(f.ancien_prix) ? `<span class="old">${money(f.ancien_prix)}</span>` : ''}</div>
+        ${f.lien ? `<a class="cbtn" href="${esc(f.lien)}">${esc(t('program'))}</a>` : ''}
+        <button class="cbtn${f.lien ? ' ghost' : ''}" data-add="formations" data-id="${esc(f.id)}" data-format="${lv.length ? '0' : ''}">${esc(t('add'))}</button>
+      </article>`;
     }).join('');
   }
   // course levels (e.g. Reiki 1, 2, 3): the visitor picks one in the card
@@ -401,7 +402,7 @@
   function lvName(it, i) { const lv = levels(it); return lv.length && i !== '' && i != null && lv[+i] ? L(lv[+i].nom) : ''; }
   document.addEventListener('change', e => {
     const s = e.target.closest('select[data-lv]'); if (!s) return;
-    const it = findItem('formations', s.dataset.lv), card = s.closest('.pcard');
+    const it = findItem('formations', s.dataset.lv), card = s.closest('.pcard, .ccard');
     card.querySelector('[data-add]').dataset.format = s.value;
     card.querySelector('[data-lvprice]').innerHTML = money(lvPrice(it, s.value));
   });
