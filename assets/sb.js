@@ -30,22 +30,22 @@ window.fileUrl = async function (path) {
   if (!window.sb) return '';
   const [bucket, ...rest] = path.split('/');
   const key = rest.join('/');
-  if (bucket === 'r2') return window.videoUrl(key);
+  if (bucket === 'r2') return window.videoUrl(key, path);
   if (bucket === 'public') return window.sb.storage.from('public').getPublicUrl(key).data.publicUrl;
-  // course videos in Cloudflare R2 (private): a short-lived link, only for enrolled students
-  if (bucket === 'r2') {
-    try { const { data, error } = await window.sb.functions.invoke('r2-url', { body: { path } }); return error || !data ? '' : (data.url || ''); }
-    catch (e) { return ''; }
-  }
   const { data } = await window.sb.storage.from('private').createSignedUrl(key, 60 * 60 * 3);
   return data ? data.signedUrl : '';
 };
 
 // Protected course videos (Cloudflare R2). Address of the Worker that checks the purchase — see cloudflare/video-worker.
-window.VIDEO_API = '';
+window.VIDEO_API = 'https://sahwa-videos.rawiahealing.workers.dev';
 // a link to a protected video that works for a few hours, only for a student who bought the course (or the admin)
-window.videoUrl = async function (key) {
-  if (!window.sb || !window.VIDEO_API) return '';
+window.videoUrl = async function (key, path) {
+  if (!window.sb) return '';
+  // no Worker address yet → same check through the Supabase function r2-url (needs its 4 R2 secrets)
+  if (!window.VIDEO_API) {
+    try { const { data, error } = await window.sb.functions.invoke('r2-url', { body: { path: path || ('r2/' + key) } }); return error || !data ? '' : (data.url || ''); }
+    catch (e) { return ''; }
+  }
   const { data } = await window.sb.auth.getSession();
   const token = data && data.session && data.session.access_token;
   if (!token) return '';

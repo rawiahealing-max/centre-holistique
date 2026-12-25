@@ -6,7 +6,7 @@ workers_dev = true
 
 [[r2_buckets]]
 binding = "VIDEOS"
-bucket_name = "sahwa-videos"
+bucket_name = "sahwa"
 
 [vars]
 SUPABASE_URL = "https://mhhzppszrqzjktqlgqag.supabase.co"
