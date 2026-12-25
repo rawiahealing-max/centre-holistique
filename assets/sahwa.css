@@ -36,3 +36,4 @@
 @media (max-width:720px){.sh-next{grid-template-columns:1fr}}
 
 .sh-steps{text-align:start;margin:.6rem 0 1rem;padding-inline-start:1.3rem;line-height:1.9}
+.sh-frame:has(video){aspect-ratio:auto}.sh-frame video{position:static;display:block;width:100%;height:auto;max-height:80vh;margin:0 auto;background:#1e1128}
