@@ -14,6 +14,8 @@
 
 const LINK_HOURS = 3;
 const KEY_FILE = '_config/signing-key';
+// free preview videos anyone may watch (course sales page)
+const PUBLIC = new Set(['courses/sahwa/sahwa-intro-mouqaddima.mp4', 'courses/sahwa/sahwa-intro-man-hiya-rawia.mp4']);
 const PATH_RE = /^(courses|members)\/[a-z0-9][a-z0-9._-]*\/[a-z0-9][a-z0-9._-]*$/i;
 
 export default {
@@ -24,6 +26,7 @@ export default {
       const url = new URL(request.url);
       const p = url.pathname;
       if (p.startsWith('/v/') && (request.method === 'GET' || request.method === 'HEAD')) return await serveVideo(request, env, url);
+      if (p.startsWith('/pub/') && (request.method === 'GET' || request.method === 'HEAD')) return await servePublic(request, env, url);
       if (p === '/sign' && request.method === 'POST') return json(await sign(request, env, url), 200, cors);
       if (p.startsWith('/mpu/') || p === '/delete') return json(await adminUpload(request, env, url), 200, cors);
       if (p === '/' || p === '/health') return json({ ok: true }, 200, cors);
@@ -111,6 +114,12 @@ async function sign(request, env, url) {
   return { url: `${url.origin}/v/${path}?e=${exp}&s=${sig}`, expires: exp };
 }
 
+async function servePublic(request, env, url) {
+  const path = decodeURIComponent(url.pathname.slice(5));
+  if (!PUBLIC.has(path)) return new Response('Forbidden', { status: 403 });
+  return streamObject(request, env, path, 'public, max-age=86400');
+}
+
 async function serveVideo(request, env, url) {
   const path = cleanPath(decodeURIComponent(url.pathname.slice(3)));
   const exp = parseInt(url.searchParams.get('e') || '0', 10), sig = url.searchParams.get('s') || '';
@@ -119,7 +128,11 @@ async function serveVideo(request, env, url) {
   try { good = await crypto.subtle.verify('HMAC', await signingKey(env), unb64url(sig), new TextEncoder().encode(path + '\n' + exp)); } catch (e) { good = false; }
   if (!good) return new Response('Forbidden', { status: 403 });
 
-  const base = { 'accept-ranges': 'bytes', 'cache-control': 'private, max-age=3600', 'content-disposition': 'inline', 'x-content-type-options': 'nosniff' };
+  return streamObject(request, env, path, 'private, max-age=3600');
+}
+
+async function streamObject(request, env, path, cache) {
+  const base = { 'accept-ranges': 'bytes', 'cache-control': cache, 'content-disposition': 'inline', 'x-content-type-options': 'nosniff' };
   if (request.method === 'HEAD') {
     const head = await env.VIDEOS.head(path);
     if (!head) return new Response(null, { status: 404 });
