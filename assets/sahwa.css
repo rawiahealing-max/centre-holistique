@@ -17,6 +17,7 @@
 .sh-badge{flex:none;font-size:.78rem;font-weight:700;border-radius:999px;padding:.15rem .65rem;white-space:nowrap}
 .sh-badge.soon{background:#f9eeda;color:#8a5a12}
 .sh-badge.lock{background:#efeaf4;color:var(--muted)}
+.sh-badge.pdf{background:var(--primary-l);color:var(--primary-d)}
 .sh-badge.free{background:#e5f4e4;color:#1f6b3a}
 
 .sh-player{border-radius:18px;overflow:hidden;border:1px solid var(--line);margin:0 0 1.2rem;background:#fff}

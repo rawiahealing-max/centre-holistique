@@ -603,6 +603,7 @@
       <label>النوع<select name="kind">${[['video', '🎬 فيديو'], ['audio', '🎧 صوت'], ['pdf', '📄 PDF'], ['image', '🖼️ صورة'], ['text', '📝 نص'], ['link', '🔗 رابط']].map(([k, n]) => `<option value="${k}" ${l.kind === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
       <label class="full">رابط (YouTube، Vimeo، Zoom، Drive…)<input name="url" dir="ltr" value="${esc(l.url || '')}" placeholder="https://youtu.be/…"></label>
       ${uplField('storage_path', (window.VIDEO_API ? 'ولا ارفع ملف (فيديو بأي حجم، صوت، كتيّب PDF، صورة)' : 'ولا ارفع ملف (صوت، كتيّب PDF، صورة، فيديو صغير — حتى 50 ميغا)'), l.storage_path, 'audio/*,video/*,application/pdf,image/*', 'private', 'courses/' + lessonCourse, 'path', 'الملفات هاذي محمية: ما يشوفهمش كان اللي شرا الدورة.')}
+      ${uplField('pdf', '📄 كتيّب الدرس (PDF) — يظهر زر «تحميل كتيّب الدرس» تحت الفيديو', (l.body && l.body.pdf) || '', 'application/pdf', 'private', 'courses/' + lessonCourse, 'path', 'محمي كيف الدرس: ما يشوفوش كان اللي شرا الدورة.')}
       ${window.MediaRecorder && navigator.mediaDevices ? `<div class="full rec"><button type="button" class="btn line" id="rec-btn">🎙️ سجّلي صوت (فويس) من هنا</button> <span id="rec-st" class="hint"></span><audio id="rec-play" controls hidden style="width:100%;margin-top:6px"></audio></div>` : ''}
       ${field(['body', 'نص / شرح (اختياري)', 'it'], l.body)}</div>
       <div class="row" style="justify-content:flex-end"><button class="btn line" value="cancel" formnovalidate>إلغاء</button><button class="btn gold" value="ok">حفظ</button></div>`;
@@ -640,6 +641,7 @@
       const tr = await autoFill({ title: readField(f, ['title', '', 'i']), body: readField(f, ['body', '', 'it']) }, [['title', '', 'i'], ['body', '', 'it']]);
       const body = Object.assign({}, tr.body || {});
       if (f.section) { if (f.section.value) body.section = f.section.value; else delete body.section; }
+      if (f.pdf.value.trim()) body.pdf = f.pdf.value.trim(); else delete body.pdf;
       const row = { course_id: lessonCourse, title: tr.title, kind: f.kind.value, url: f.url.value.trim() || null, storage_path: f.storage_path.value.trim() || null, body };
       if (!row.url && !row.storage_path && row.kind !== 'text' && !(row.body && (row.body.ar || row.body.fr || row.body.en))) return toast('⚠️ زيدي رابط، ولا ارفعي ملف، ولا اكتبي نص.');
       const r = l.id ? await sb.from('lessons').update(row).eq('id', l.id) : await sb.from('lessons').insert({ ...row, position: 9999 }).select().single();

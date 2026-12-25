@@ -13,6 +13,7 @@
     if (!v) { b.className = 'sh-badge soon'; b.textContent = 'قريباً'; }
     else if (free) { b.className = 'sh-badge free'; b.textContent = '▶ مشاهدة مجانية'; li.classList.add('can-play'); li.tabIndex = 0; }
     else { b.className = 'sh-badge lock'; b.textContent = '🔒 للمشتركين'; }
+    if (li.dataset.pdf === '1') { const k = document.createElement('span'); k.className = 'sh-badge pdf'; k.textContent = '📄 كتيّب'; li.appendChild(k); }
     li.appendChild(b);
     if (v && free) {
       const play = () => {
