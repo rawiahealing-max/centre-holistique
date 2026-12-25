@@ -827,7 +827,7 @@ Pour un accompagnement plus profond, le [soin énergétique](soin-energetique-sf
       titre: { ar: 'كورس الصحوة: الوصول إلى الذات – المستوى 1', fr: 'Al-Sahwa : retrouver son être – niveau 1', en: 'Al-Sahwa: reaching the Self – level 1' },
       duree: { ar: 'المستوى 1: الفهم · 4 وحدات', fr: 'Niveau 1 : comprendre · 4 modules', en: 'Level 1: understanding · 4 modules' },
       mode: { ar: 'أونلاين بالفيديو، في حسابك على الموقع', fr: 'En ligne, en vidéo, dans votre espace', en: 'Online video, in your account' },
-      prix: { tnd: '150' },
+      prix: { tnd: '150', eur: '50' },
       description: {
         ar: 'كورس عميق يأخذك من عدم فهم نفسك والضياع في العلاقات، إلى الاتصال بذاتك ووضع حدود صحية والعيش من مكانك الحقيقي.',
         fr: 'Une formation profonde pour passer de la confusion sur soi et dans les relations à la connexion à soi, des limites saines et une vie alignée.',
