@@ -1004,3 +1004,19 @@ h2{font-size:clamp(1.5rem,3vw,2rem)}
 .ccard.featured{position:relative}.cstar{position:absolute;top:-12px;inset-inline-end:18px;background:var(--gold);color:#2a1d05;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px}
 .pack-list{margin:.2rem 0 .6rem;padding-inline-start:1.2rem;text-align:start;line-height:1.9;color:var(--ink);font-size:.95rem}.pack-list li::marker{color:var(--primary);font-weight:800}
 .promo-bar{display:block;text-align:center;background:linear-gradient(90deg,#c9a45a,#e8cf8f,#c9a45a);color:#2a1d05;font-weight:600;font-size:.95rem;padding:.55rem 1rem;text-decoration:none}.promo-bar:hover{filter:brightness(1.05)}
+/* homepage course spotlight */
+.sahwa-spot{padding:1.2rem 0 .4rem;background:#faf7fd}
+.ss-card{display:grid;grid-template-columns:minmax(160px,260px) 1fr;gap:1.6rem;align-items:center;text-decoration:none;color:#fff;border-radius:24px;padding:1.6rem;background:radial-gradient(700px 300px at 15% 0%,rgba(240,215,154,.35),transparent 60%),linear-gradient(140deg,#5b3483,#2f1d45);box-shadow:0 20px 50px -25px rgba(59,37,80,.7);transition:transform .25s}
+.ss-card:hover{transform:translateY(-3px)}
+.ss-art{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(240,215,154,.35),rgba(255,255,255,.04) 70%);font-size:clamp(70px,11vw,120px)}
+.ss-text{text-align:start}
+.ss-chip{display:inline-block;background:#f0d79a;color:#3b2550;font-weight:800;font-size:.85rem;padding:.3rem .9rem;border-radius:999px}
+.ss-card h2{color:#fff;font-size:clamp(26px,4.5vw,40px);margin:.6rem 0 .4rem;line-height:1.25}
+.ss-card p{margin:0 0 1rem;opacity:.9;font-size:1.05rem}
+.ss-facts{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.2rem;padding:0}
+.ss-facts li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:.35rem .8rem;font-size:.92rem}
+.ss-facts b{color:#f0d79a;margin-inline-end:.25rem}
+.ss-foot{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between}
+.ss-price{font-size:1.35rem;font-weight:800;color:#f0d79a}
+.ss-btn{background:#f0d79a;color:#3b2550;font-weight:800;padding:.75rem 1.4rem;border-radius:12px}
+@media (max-width:700px){.ss-card{grid-template-columns:1fr;text-align:center}.ss-art{max-width:150px;margin:0 auto}}
