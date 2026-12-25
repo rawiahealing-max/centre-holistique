@@ -417,7 +417,8 @@
       return `<article class="pack">
         <div class="pack-top t-${esc(p.theme || 'violet')}"><span class="tag">${esc(t('t_packs'))}</span><h3>${esc(L(p.titre))}</h3></div>
         <div class="pack-body">
-          <span class="count">${p.nb ? esc(p.nb) + ' ' + esc(t('sessions')) + ' · ' : ''}${esc(L(p.contenu))}</span>
+          <span class="count">${p.nb ? esc(p.nb) + ' ' + esc(t('sessions')) : ''}</span>
+          <ol class="pack-list">${L(p.contenu).split(/\s*\+\s*/).filter(Boolean).map(x => `<li>${esc(x)}</li>`).join('')}</ol>
           <div><span class="price">${money(p.prix)}</span>${b ? `<span class="old">${fmtMoney(b.v, b.c)}</span>` : ''}</div>
           ${saveAmt > 0 ? `<span class="save">${esc(t('save'))} ${fmtMoney(saveAmt, a.c)}</span>` : ''}
           <button class="btn btn-primary btn-block" data-add="packs" data-id="${esc(p.id)}">${esc(t('add'))}</button>
