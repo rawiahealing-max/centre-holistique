@@ -1,0 +1,32 @@
+# Deploys the protected-video Worker (cloudflare/video-worker) to Cloudflare.
+# Needs two repository secrets: CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (see cloudflare/video-worker/README.md).
+# Until they exist this workflow does nothing.
+name: Deploy video worker
+on:
+  push:
+    branches: [main, video-r2, sahwa-page]
+    paths: ['cloudflare/video-worker/**', '.github/workflows/video-worker.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: video-worker
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      HAS_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+    steps:
+      - name: Cloudflare secrets not set yet
+        if: env.HAS_TOKEN != 'true'
+        run: echo "Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID in Settings → Secrets and variables → Actions, then run this again."
+      - uses: actions/checkout@v4
+        if: env.HAS_TOKEN == 'true'
+      - uses: cloudflare/wrangler-action@v3
+        if: env.HAS_TOKEN == 'true'
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: cloudflare/video-worker
+          command: deploy

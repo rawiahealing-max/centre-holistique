@@ -1,0 +1,36 @@
+/* Sahwa course page (sahwa.html): Arabic, right-aligned, calm */
+.sahwa-page{--font:'Tajawal',system-ui,sans-serif;text-align:start}
+.sahwa-page .seo-body h3{margin:0;font-size:1.08rem;color:var(--primary-d)}
+.sh-facts{list-style:none;padding:0;margin:0 0 1.4rem;display:grid;gap:.35rem;color:rgba(255,255,255,.9)}
+.sh-for{padding-inline-start:1.2rem;display:grid;gap:.4rem;line-height:1.8;color:#3f3846}
+
+.sh-module{border:1px solid var(--line);border-radius:18px;background:#fff;padding:1rem 1.1rem;margin:0 0 1rem}
+.sh-intro{background:var(--primary-ll)}
+.sh-mhead{display:flex;gap:.8rem;align-items:flex-start;margin-bottom:.6rem}
+.sh-mnum{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--primary-l);color:var(--primary-d);font-weight:800}
+.sh-goal{margin:.2rem 0 0;font-size:.92rem;color:var(--muted);line-height:1.7}
+.sh-lessons{list-style:none;counter-reset:l;padding:0;margin:0;display:grid;gap:.4rem}
+.sh-lesson{counter-increment:l;display:flex;align-items:center;gap:.7rem;border-radius:12px;padding:.55rem .7rem;background:var(--tint)}
+.sh-lesson::before{content:counter(l);flex:none;width:24px;text-align:center;color:var(--muted);font-size:.85rem}
+.sh-t{flex:1;color:var(--ink)}
+.sh-lesson.can-play{cursor:pointer}.sh-lesson.can-play:hover{background:var(--primary-l)}
+.sh-badge{flex:none;font-size:.78rem;font-weight:700;border-radius:999px;padding:.15rem .65rem;white-space:nowrap}
+.sh-badge.soon{background:#f9eeda;color:#8a5a12}
+.sh-badge.lock{background:#efeaf4;color:var(--muted)}
+.sh-badge.pdf{background:var(--primary-l);color:var(--primary-d)}
+.sh-badge.free{background:#e5f4e4;color:#1f6b3a}
+
+.sh-player{border-radius:18px;overflow:hidden;border:1px solid var(--line);margin:0 0 1.2rem;background:#fff}
+.sh-player-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem .9rem}
+.sh-frame{position:relative;aspect-ratio:16/9;background:#1e1128}
+.sh-frame iframe,.sh-frame video{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+.sh-next{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.sh-next-card{border:1px dashed #d9cbe8;border-radius:16px;padding:1rem;background:#fff}
+.sh-next-card b{color:var(--primary-d)}.sh-next-card p{margin:.3rem 0 .6rem;font-size:.92rem}
+
+.sh-pay{margin-top:2.2rem;border-radius:20px;padding:1.4rem;background:linear-gradient(130deg,#f1eaf8,#fbf6ec)}
+.sh-pay h2{margin-top:0}
+.sh-pay-price{font-size:1.8rem;font-weight:800;color:#8a5a12;margin:.2rem 0}
+.sh-pay-actions{justify-content:flex-start}
+@media (max-width:720px){.sh-next{grid-template-columns:1fr}}

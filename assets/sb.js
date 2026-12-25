@@ -30,6 +30,7 @@ window.fileUrl = async function (path) {
   if (!window.sb) return '';
   const [bucket, ...rest] = path.split('/');
   const key = rest.join('/');
+  if (bucket === 'r2') return window.videoUrl(key);
   if (bucket === 'public') return window.sb.storage.from('public').getPublicUrl(key).data.publicUrl;
   // course videos in Cloudflare R2 (private): a short-lived link, only for enrolled students
   if (bucket === 'r2') {
@@ -38,6 +39,21 @@ window.fileUrl = async function (path) {
   }
   const { data } = await window.sb.storage.from('private').createSignedUrl(key, 60 * 60 * 3);
   return data ? data.signedUrl : '';
+};
+
+// Protected course videos (Cloudflare R2). Address of the Worker that checks the purchase — see cloudflare/video-worker.
+window.VIDEO_API = '';
+// a link to a protected video that works for a few hours, only for a student who bought the course (or the admin)
+window.videoUrl = async function (key) {
+  if (!window.sb || !window.VIDEO_API) return '';
+  const { data } = await window.sb.auth.getSession();
+  const token = data && data.session && data.session.access_token;
+  if (!token) return '';
+  try {
+    const r = await fetch(window.VIDEO_API + '/sign', { method: 'POST', headers: { authorization: 'Bearer ' + token, 'content-type': 'application/json' }, body: JSON.stringify({ path: key }) });
+    if (!r.ok) return '';
+    return (await r.json()).url || '';
+  } catch (e) { return ''; }
 };
 
 // YouTube / Vimeo → embeddable URL
@@ -798,6 +814,33 @@ Pour un accompagnement plus profond, le [soin énergétique](soin-energetique-sf
   // masterclass page removed from the site (Rawia's choice, 18 Dec 2026): no course card links to it any more
   once('masterclass-page-removed-2026-12-18', () => {
     (D.formations || []).forEach(f => { if (f.lien === 'masterclass-2027.html') f.lien = ''; });
+  });
+  // "Al-Sahwa" recorded online course, level 1 (Dec 2026): card in the course list → sahwa.html; lessons grouped by module in "دوراتي"
+  // No programme here on purpose: sahwa.html is the course page (so build-courses.js does not make a second one).
+  once('sahwa-course-2026-12', () => {
+    D.formations = D.formations || [];
+    if (D.formations.some(f => f.id === 'sahwa')) return;
+    D.formations.push({
+      id: 'sahwa', icone: 'lotus', theme: 'gold', image: '', nouveau: true, actif: true, places: '', date: '2027-01-25',
+      lien: 'sahwa.html',
+      categorie: { ar: 'كورس أونلاين مسجّل', fr: 'Formation en ligne enregistrée', en: 'Recorded online course' },
+      titre: { ar: 'كورس الصحوة: الوصول إلى الذات – المستوى 1', fr: 'Al-Sahwa : retrouver son être – niveau 1', en: 'Al-Sahwa: reaching the Self – level 1' },
+      duree: { ar: 'المستوى 1: الفهم · 4 وحدات', fr: 'Niveau 1 : comprendre · 4 modules', en: 'Level 1: understanding · 4 modules' },
+      mode: { ar: 'أونلاين بالفيديو، في حسابك على الموقع', fr: 'En ligne, en vidéo, dans votre espace', en: 'Online video, in your account' },
+      prix: { tnd: '150' },
+      description: {
+        ar: 'كورس عميق يأخذك من عدم فهم نفسك والضياع في العلاقات، إلى الاتصال بذاتك ووضع حدود صحية والعيش من مكانك الحقيقي.',
+        fr: 'Une formation profonde pour passer de la confusion sur soi et dans les relations à la connexion à soi, des limites saines et une vie alignée.',
+        en: 'A deep course that takes you from confusion about yourself and your relationships to connecting with yourself, healthy boundaries and living from your true place.'
+      },
+      sections: [
+        { id: 'm0', ar: 'البداية', fr: 'Pour commencer', en: 'Getting started' },
+        { id: 'm1', ar: 'الوحدة 1: فهم الذات، من أنا خارج أدواري؟', fr: 'Module 1 : se comprendre', en: 'Module 1: understanding yourself' },
+        { id: 'm2', ar: 'الوحدة 2: القوانين الكونية', fr: 'Module 2 : les lois universelles', en: 'Module 2: universal laws' },
+        { id: 'm3', ar: 'الوحدة 3: النوايا والأهداف', fr: 'Module 3 : intentions et objectifs', en: 'Module 3: intentions and goals' },
+        { id: 'm4', ar: 'الوحدة 4: كيف أضع نفسي في مكانها', fr: 'Module 4 : prendre sa place', en: 'Module 4: taking your place' }
+      ]
+    });
   });
   return changed;
 };

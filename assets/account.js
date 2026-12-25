@@ -13,7 +13,7 @@
       err_fields: 'الرجاء ملء كل الخانات.', err_short: 'كلمة السر قصيرة (8 أحرف على الأقل).',
       signup_ok: '✓ تم إنشاء حسابك! افتح بريدك واضغط على رابط التأكيد، ثم سجّل الدخول.', forgot_ok: '✓ إذا كان البريد مسجلاً، ستصلك رسالة خلال دقائق.', reset_ok: '✓ تم تغيير كلمة السر.', saved: '✓ تم الحفظ.',
       bad_login: 'البريد أو كلمة السر غير صحيحة، أو لم تؤكد بريدك بعد.',
-      no_courses: 'لا توجد دورات في حسابك بعد.', see_courses: 'اكتشف الدورات', open: 'افتح', lessons_n: 'دروس', no_lessons: 'المحتوى سيُضاف قريباً.', download: '⬇️ تحميل', open_link: 'فتح الرابط ↗',
+      no_courses: 'لا توجد دورات في حسابك بعد.', see_courses: 'اكتشف الدورات', open: 'افتح', lessons_n: 'دروس', no_lessons: 'المحتوى سيُضاف قريباً.', download: '⬇️ تحميل', booklet: '📄 تحميل كتيّب الدرس', open_link: 'فتح الرابط ↗',
       member_yes: 'أنت عضو في', until: 'حتى', no_expiry: 'بدون تاريخ انتهاء', member_no: 'لست مشتركاً بعد في الدائرة الشهرية.', member_cta: 'اكتشف الاشتراك ✨',
       member_perks: 'مزاياك:', go_medit: '🧘 التأملات الخاصة', go_chat: '💬 محادثة الدائرة', go_events: '📅 أحداث الشهر',
       open_group: '💬 مجموعة المشاركين', group_empty: 'مرحباً بك في مجموعة المشاركين 🌿 هنا نتبادل الأسئلة والتجارب باحترام وسرّية. ما يُكتب هنا يبقى بيننا.', room_cercle: '✨ محادثة الدائرة', room_dm: '💌 رسائل خاصة مع المعالِجة', chat_locked: 'محادثة الدائرة متاحة للأعضاء فقط.', chat_empty: 'لا توجد رسائل بعد. ابدأ المحادثة 🌿', you: 'أنت', admin_badge: 'المعالِجة',
@@ -32,7 +32,7 @@
       err_fields: 'Merci de remplir tous les champs.', err_short: 'Mot de passe trop court (8 caractères min.).',
       signup_ok: '✓ Compte créé ! Ouvrez votre e-mail et cliquez sur le lien de confirmation, puis connectez-vous.', forgot_ok: '✓ Si cet e-mail existe, vous recevrez un message dans quelques minutes.', reset_ok: '✓ Mot de passe modifié.', saved: '✓ Enregistré.',
       bad_login: "E-mail ou mot de passe incorrect, ou e-mail pas encore confirmé.",
-      no_courses: "Aucune formation dans votre compte pour l'instant.", see_courses: 'Découvrir les formations', open: 'Ouvrir', lessons_n: 'leçons', no_lessons: 'Le contenu arrive bientôt.', download: '⬇️ Télécharger', open_link: 'Ouvrir le lien ↗',
+      no_courses: "Aucune formation dans votre compte pour l'instant.", see_courses: 'Découvrir les formations', open: 'Ouvrir', lessons_n: 'leçons', no_lessons: 'Le contenu arrive bientôt.', download: '⬇️ Télécharger', booklet: '📄 Télécharger le livret de la leçon', open_link: 'Ouvrir le lien ↗',
       member_yes: 'Vous êtes membre du', until: "jusqu'au", no_expiry: 'sans date de fin', member_no: "Vous n'êtes pas encore membre du Cercle.", member_cta: "Découvrir l'abonnement ✨",
       member_perks: 'Vos avantages :', go_medit: '🧘 Méditations membres', go_chat: '💬 Chat du Cercle', go_events: '📅 Événements du mois',
       open_group: '💬 Groupe des participants', group_empty: 'Bienvenue dans le groupe des participants 🌿 Ici, on partage questions et expériences avec respect et confidentialité. Ce qui s’écrit ici reste entre nous.', room_cercle: '✨ Chat du Cercle', room_dm: '💌 Messages privés avec la thérapeute', chat_locked: 'Le chat du Cercle est réservé aux membres.', chat_empty: 'Aucun message pour le moment. Lancez la conversation 🌿', you: 'Vous', admin_badge: 'Thérapeute',
@@ -51,7 +51,7 @@
       err_fields: 'Please fill in all fields.', err_short: 'Password too short (min. 8 characters).',
       signup_ok: '✓ Account created! Open your email and click the confirmation link, then sign in.', forgot_ok: "✓ If this email exists, you'll receive a message within minutes.", reset_ok: '✓ Password changed.', saved: '✓ Saved.',
       bad_login: 'Wrong email or password, or email not confirmed yet.',
-      no_courses: 'No trainings in your account yet.', see_courses: 'Explore trainings', open: 'Open', lessons_n: 'lessons', no_lessons: 'Content coming soon.', download: '⬇️ Download', open_link: 'Open link ↗',
+      no_courses: 'No trainings in your account yet.', see_courses: 'Explore trainings', open: 'Open', lessons_n: 'lessons', no_lessons: 'Content coming soon.', download: '⬇️ Download', booklet: '📄 Download the lesson booklet', open_link: 'Open link ↗',
       member_yes: 'You are a member of', until: 'until', no_expiry: 'no end date', member_no: "You're not a Circle member yet.", member_cta: 'Discover membership ✨',
       member_perks: 'Your benefits:', go_medit: '🧘 Members meditations', go_chat: '💬 Circle chat', go_events: "📅 This month's events",
       open_group: '💬 Participants’ group', group_empty: 'Welcome to the participants’ group 🌿 Share questions and experiences here with respect and confidentiality. What is written here stays between us.', room_cercle: '✨ Circle chat', room_dm: '💌 Private messages with the therapist', chat_locked: 'The Circle chat is for members only.', chat_empty: 'No messages yet. Start the conversation 🌿', you: 'You', admin_badge: 'Therapist',
@@ -259,7 +259,7 @@
       const s = secOf(l), sec = secs.find(x => x.id === s);
       const head = secs.length && s !== lastSec && sec ? `<li class="lesson-sec">${esc(L(sec))}</li>` : '';
       lastSec = s;
-      return `${head}<li><button data-lesson="${i}"><span class="l-ico">${ico(l)}</span>${esc(L(l.title))}</button></li>`;
+      return `${head}<li><button data-lesson="${i}"><span class="l-ico">${ico(l)}</span>${esc(L(l.title))}${l.body && l.body.pdf ? ' <span class="l-pdf" aria-hidden="true">📄</span>' : ''}</button></li>`;
     }).join('') : `<li class="muted-s">${esc(a('no_lessons'))}</li>`;
     if (lessons.length) playLesson(0); else $('#player').innerHTML = '';
   }
@@ -275,6 +275,9 @@
     else if (l.kind === 'pdf') h += `<iframe class="pdf" src="${esc(src)}"></iframe><a class="btn btn-soft" href="${esc(src)}" target="_blank" rel="noopener">${esc(a('download'))}</a>`;
     else if (l.kind === 'image') h += `<img src="${esc(src)}" alt="">`;
     else if (l.kind === 'link') h += `<a class="btn btn-primary" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(a('open_link'))}</a>`;
+    // the lesson's PDF booklet (same protection as the lesson): one clear button under the video
+    const pdf = l.body && l.body.pdf ? await window.fileUrl(l.body.pdf) : '';
+    if (pdf) h += `<div class="lesson-pdf"><a class="btn btn-gold" href="${esc(pdf)}" target="_blank" rel="noopener">${esc(a('booklet'))}</a></div>`;
     if (L(l.body)) h += `<div class="lesson-text">${esc(L(l.body)).replace(/\n/g, '<br>')}</div>`;
     $('#player').innerHTML = h;
   }

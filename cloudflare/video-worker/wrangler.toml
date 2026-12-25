@@ -1,0 +1,15 @@
+# Protected course videos — see README.md in this folder.
+name = "sahwa-videos"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[[r2_buckets]]
+binding = "VIDEOS"
+bucket_name = "sahwa-videos"
+
+[vars]
+SUPABASE_URL = "https://mhhzppszrqzjktqlgqag.supabase.co"
+# publishable key: public by design (same one as assets/sb.js)
+SUPABASE_KEY = "sb_publishable_crFQdc1MqVa0vWgcD3NRrA_WutJxaJX"
+ALLOWED_ORIGINS = "https://www.centreholistique.net,https://centreholistique.net"
