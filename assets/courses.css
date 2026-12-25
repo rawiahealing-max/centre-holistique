@@ -1,0 +1,24 @@
+/* courses page (formations.html) */
+.cx-hero{background:radial-gradient(1200px 500px at 80% -10%,rgba(201,164,90,.28),transparent 60%),linear-gradient(160deg,#5b3483,#3b2550 70%);color:#fff;padding:4.5rem 0 3.5rem;text-align:center;overflow:hidden}
+.cx-chip{display:inline-block;padding:.35rem 1rem;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);font-size:.9rem;font-weight:600;margin-bottom:1rem}
+.cx-hero h1{font-size:clamp(30px,6vw,52px);line-height:1.25;margin:0 0 1rem;color:#fff}
+.cx-hero h1 span{color:#f0d79a}
+.cx-hero p{font-size:1.12rem;max-width:640px;margin:0 auto 1.8rem;opacity:.92}
+.cx-actions{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+.cx-stats{list-style:none;display:flex;gap:2.2rem;justify-content:center;flex-wrap:wrap;margin:2.6rem 0 0;padding:0}
+.cx-stats li{display:flex;flex-direction:column;align-items:center;max-width:170px}
+.cx-stats b{font-size:1.7rem;color:#f0d79a;line-height:1.2}
+.cx-stats span{font-size:.92rem;opacity:.85}
+.cx-filters{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin:-.5rem 0 1.8rem}
+.cx-filters button{font:inherit;font-weight:700;font-size:.95rem;padding:.55rem 1.1rem;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:.2s}
+.cx-filters button.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.cx-empty{text-align:center;color:var(--muted)}
+.cx-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.cx-step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;text-align:start}
+.cx-step b{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--primary);color:#fff;margin-bottom:10px}
+.cx-step h3{margin:0 0 6px;font-size:18px}
+.cx-step p{margin:0;color:var(--muted);font-size:15px}
+.cx-about{max-width:760px;text-align:start}
+.cx-about h2{margin:.6rem 0 .4rem}
+.cx-about p{color:var(--muted);font-size:1.05rem;margin:0 0 1rem}
+.ccard.hide{display:none}

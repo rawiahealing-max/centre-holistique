@@ -384,7 +384,7 @@
     row.innerHTML = fs.map(f => {
       const lv = levels(f);
       return `
-      <article class="ccard${f.nouveau ? ' featured' : ''}">
+      <article class="ccard${f.nouveau ? ' featured' : ''}" data-kind="${f.enregistree || /مسجّل|enregistr|recorded/i.test(JSON.stringify(f.mode || '') + JSON.stringify(f.categorie || '')) ? 'online' : 'live'}">
         <span class="ctag">${esc(L(f.categorie) || t('nav_formations'))}</span>
         <h3>${esc(L(f.titre))}</h3>
         <p class="cdesc">${esc(L(f.description))}</p>
