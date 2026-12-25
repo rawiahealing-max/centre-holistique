@@ -379,13 +379,13 @@
     const row = $('#formations-row'); if (!row) return;
     const fs = (DATA.formations || []).filter(f => f.actif !== false).sort((a, b) => (a.date || '').localeCompare(b.date || ''));
     $('#formations').hidden = !fs.length;
-    // featured (new) courses first, then by date
-    fs.sort((a, b) => (b.nouveau ? 1 : 0) - (a.nouveau ? 1 : 0));
+    // the highlighted course (vedette) first, then by date
+    fs.sort((a, b) => (b.vedette ? 1 : 0) - (a.vedette ? 1 : 0));
     row.innerHTML = fs.map(f => {
       const lv = levels(f);
       return `
-      <article class="ccard${f.nouveau ? ' featured' : ''}" data-kind="${f.enregistree || /مسجّل|enregistr|recorded/i.test(JSON.stringify(f.mode || '') + JSON.stringify(f.categorie || '')) ? 'online' : 'live'}">
-        <span class="ctag">${esc(L(f.categorie) || t('nav_formations'))}</span>
+      <article class="ccard${f.vedette ? ' featured' : ''}" data-kind="${f.enregistree || /مسجّل|enregistr|recorded/i.test(JSON.stringify(f.mode || '') + JSON.stringify(f.categorie || '')) ? 'online' : 'live'}">
+        <span class="ctag">${esc(L(f.categorie) || t('nav_formations'))}</span>${f.vedette ? '<span class="cstar">✦ البرنامج الرئيسي</span>' : ''}
         <h3>${esc(L(f.titre))}</h3>
         <p class="cdesc">${esc(L(f.description))}</p>
         <div class="cmeta">${f.date ? `<span>🗓 ${esc(fmtDate(f.date))}</span>` : ''}${L(f.duree) ? `<span>⏳ ${esc(L(f.duree))}</span>` : ''}${L(f.mode) ? `<span>🎥 ${esc(L(f.mode))}</span>` : ''}${f.places ? `<span>👥 ${esc(f.places)} ${esc(t('places'))}</span>` : ''}</div>

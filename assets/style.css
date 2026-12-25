@@ -1001,3 +1001,4 @@ h2{font-size:clamp(1.5rem,3vw,2rem)}
 .cbtn{display:block;width:100%;text-align:center;text-decoration:none;background:var(--primary);color:#fff;padding:12px;border-radius:12px;font-weight:700;border:1.5px solid var(--primary);font:inherit;font-weight:700;cursor:pointer}
 .cbtn.ghost{background:transparent;color:var(--primary)}
 .ccard .lv-pick{margin:0}
+.ccard.featured{position:relative}.cstar{position:absolute;top:-12px;inset-inline-end:18px;background:var(--gold);color:#2a1d05;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px}
