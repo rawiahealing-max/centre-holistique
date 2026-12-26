@@ -27,6 +27,7 @@
       f_name: 'الاسم واللقب *', f_phone: 'الهاتف / واتساب (مع رمز البلد) *', f_choice: 'الجلسة أو الدورة *', f_date: 'التاريخ المفضّل', f_time: 'الوقت (بتوقيتك)', tz_yours: 'توقيتك:', f_mode: 'الطريقة', f_msg: 'رسالتك / نيّتك', f_consent: 'أوافق على أن يتم التواصل معي لتأكيد الطلب.', f_note: 'ملاحظة', f_email: 'البريد الإلكتروني (للقراءة المكتوبة)', f_question: 'سؤالك أو موضوع القراءة', f_birth: 'تاريخ الميلاد (اختياري)',
       mode_online: 'أونلاين (فيديو)', mode_center: 'في المركز بصفاقس، تونس', choose: '— اختر —',
       send_wa: 'إرسال عبر واتساب', send_order: 'تأكيد الحجز',
+      co_course_acc: 'للتسجيل في الدورة لازم تعمل حساب: كمّل في السلة بالإيميل وكلمة السر، باش الدورة تتحلّ في «فضائي».',
       co_email: 'البريد الإلكتروني *', co_pass: 'كلمة السرّ (6 أحرف على الأقل) *', co_pass_login: 'كلمة السرّ *', co_acc_new: 'أنشئ حسابك باش توصلك الدورة والتسجيلات في «فضائي»', co_acc_login: 'ادخل لحسابك', co_have: 'عندي حساب ← دخول', co_new: 'ما عنديش حساب ← حساب جديد', co_logged: '✓ داخل بحساب:', err_email: 'البريد الإلكتروني غير صحيح', err_pass: 'كلمة السرّ لازم 6 أحرف على الأقل', err_exists: 'هذا البريد عندو حساب. اضغط «عندي حساب ← دخول».', err_login: 'البريد أو كلمة السرّ غالطين، ولا البريد مازال ما تأكّدش.', co_wait: '… لحظة', co_confirm_mail: '📩 بعثنالك إيميل لتأكيد حسابك: اضغط على الرابط اللي فيه باش تنجم تدخل لـ«فضائي».', co_wa_btn: '📲 ابعث تفاصيل الطلب على واتساب (اختياري)', add_cart: 'أضف للسلة', add: 'أضف للسلة', choose_reading: 'اختر نوع القراءة ←',
       faq_title: 'أسئلة شائعة', follow_title: 'تابعني يومياً', follow_text: 'نصائح، طاقة اليوم، قراءات مجانية ولايفات على شبكات التواصل.',
       install: '📲 ثبّت التطبيق', install_ios: 'على iPhone: اضغط زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية».',
@@ -77,6 +78,7 @@
       f_name: 'Nom complet *', f_phone: 'Téléphone / WhatsApp (avec indicatif) *', f_choice: 'Séance ou formation *', f_date: 'Date souhaitée', f_time: 'Heure (chez vous)', tz_yours: 'Votre fuseau :', f_mode: 'Format', f_msg: 'Votre message / intention', f_consent: "J'accepte d'être recontacté(e) pour confirmer ma demande.", f_note: 'Note', f_email: 'E-mail (pour une lecture écrite)', f_question: 'Votre question ou le thème du tirage', f_birth: 'Date de naissance (facultatif)',
       mode_online: 'En ligne (visio)', mode_center: 'Au centre à Sfax (Tunisie)', choose: '— Choisir —',
       send_wa: 'Envoyer via WhatsApp', send_order: 'Confirmer la réservation',
+      co_course_acc: 'Pour une formation, un compte est nécessaire : continuez dans le panier avec votre e-mail et un mot de passe, la formation s’ouvrira dans « Mon espace ».',
       co_email: 'E-mail *', co_pass: 'Mot de passe (6 caractères min.) *', co_pass_login: 'Mot de passe *', co_acc_new: 'Créez votre compte pour recevoir la formation et les replays dans « Mon espace »', co_acc_login: 'Connectez-vous à votre compte', co_have: "J'ai déjà un compte → connexion", co_new: 'Pas de compte → en créer un', co_logged: '✓ Connecté(e) :', err_email: 'E-mail invalide', err_pass: 'Le mot de passe doit contenir au moins 6 caractères', err_exists: 'Cet e-mail a déjà un compte. Cliquez sur « J\'ai déjà un compte ».', err_login: 'E-mail ou mot de passe incorrect, ou e-mail pas encore confirmé.', co_wait: '… un instant', co_confirm_mail: '📩 Un e-mail de confirmation vous a été envoyé : cliquez sur le lien pour accéder à « Mon espace ».', co_wa_btn: '📲 Envoyer le détail sur WhatsApp (facultatif)', add_cart: 'Ajouter au panier', add: 'Ajouter', choose_reading: 'Choisir le tirage →',
       faq_title: 'Questions fréquentes', follow_title: 'Suivez-moi au quotidien', follow_text: "Conseils, énergie du jour, tirages gratuits et lives sur les réseaux sociaux.",
       install: "📲 Installer l'application", install_ios: "Sur iPhone : touchez Partager ⬆️ puis « Sur l'écran d'accueil ».",
@@ -127,6 +129,7 @@
       f_name: 'Full name *', f_phone: 'Phone / WhatsApp (with country code) *', f_choice: 'Session or training *', f_date: 'Preferred date', f_time: 'Time (your time)', tz_yours: 'Your time zone:', f_mode: 'Format', f_msg: 'Your message / intention', f_consent: 'I agree to be contacted to confirm my request.', f_note: 'Note', f_email: 'Email (for written readings)', f_question: 'Your question or reading topic', f_birth: 'Date of birth (optional)',
       mode_online: 'Online (video)', mode_center: 'At the centre in Sfax, Tunisia', choose: '— Choose —',
       send_wa: 'Send via WhatsApp', send_order: 'Confirm booking',
+      co_course_acc: 'A course needs an account: continue in the cart with your email and a password, and the course will open in “My space”.',
       co_email: 'Email *', co_pass: 'Password (min. 6 characters) *', co_pass_login: 'Password *', co_acc_new: 'Create your account to receive the course and replays in “My space”', co_acc_login: 'Sign in to your account', co_have: 'I have an account → sign in', co_new: 'No account → create one', co_logged: '✓ Signed in:', err_email: 'Invalid email', err_pass: 'Password must be at least 6 characters', err_exists: 'This email already has an account. Click “I have an account”.', err_login: 'Wrong email or password, or email not confirmed yet.', co_wait: '… one moment', co_confirm_mail: '📩 We sent you a confirmation email: click the link to access “My space”.', co_wa_btn: '📲 Send the details on WhatsApp (optional)', add_cart: 'Add to cart', add: 'Add to cart', choose_reading: 'Choose reading →',
       faq_title: 'FAQ', follow_title: 'Follow me daily', follow_text: 'Tips, daily energy, free readings and lives on social media.',
       install: '📲 Install the app', install_ios: 'On iPhone: tap Share ⬆️ then "Add to Home Screen".',
@@ -336,6 +339,8 @@
     (window.CH_HOOKS || []).forEach(f => { try { f(); } catch (e) { console.error(e); } });
     // deep link from service pages: index.html?book=soins:reiki#reservation
     const bk = ({ 'soins:reiki': 'soins:soin-energetique', 'soins:prana-healing': 'soins:soin-energetique' })[new URLSearchParams(location.search).get('book')] || new URLSearchParams(location.search).get('book'), sel = $('#booking-form select[name=choix]');
+    const addq = new URLSearchParams(location.search).get('add');
+    if (addq && !renderAll.added) { renderAll.added = true; const [aty, aid, afm] = addq.split(':'); if (findItem(aty, aid)) { addToCart(aty, aid, afm || ''); openCart(); } }
     if (bk && sel && !renderAll.booked) { renderAll.booked = true; sel.value = bk; setTimeout(() => $('#reservation').scrollIntoView({ behavior: 'smooth' }), 300); }
   }
   // shared helpers for the other page scripts (account, meditations)
@@ -772,6 +777,9 @@
     bf.addEventListener('submit', async e => {
       e.preventDefault();
       const v = n => (bf.elements[n]?.value || '').trim(), err = $('#form-error'), miss = [];
+      // online courses need an account (the course opens in « فضائي »): send them through the cart, which signs them up
+      { const [cty, cid, clv] = (v('choix') || ':').split(':');
+        if (cty === 'formations' && !USER) { addToCart(cty, cid, clv || ''); openCart(); err.textContent = t('co_course_acc'); err.hidden = false; toast(t('co_course_acc')); return; } }
       if (!v('nom')) miss.push(t('lbl_name')); if (!v('tel')) miss.push(t('lbl_phone')); if (!v('choix')) miss.push(t('lbl_choice'));
       const needSlot = bfSlots && window.CHSlots && bfNeed();
       if (needSlot && !window.CHSlots.value(bfSlots)) miss.push(window.CHSlots.need());
